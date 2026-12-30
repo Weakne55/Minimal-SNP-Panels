@@ -1,0 +1,2 @@
+ranking	ld	classifier	panel_size	species	split	origin	source_status	status	available_snps	recall_Barents	recall_CS_SB_like	recall_EG_NEG	recall_Kara_like	recall_SEG	recall_West	balanced_accuracy	min_recall	accuracy	macro_f1	n_unassigned
+renyi2_max_alleles	global05	hwe_shrink	30	polar_bear	r01_o01_i00	new	not_evaluated	ok	1000	1.0	0.75	0.8888888888888888	0.6	1.0	0.8333333333333334	0.8453703703703703	0.6	0.8285714285714286	0.8477053140096619	0

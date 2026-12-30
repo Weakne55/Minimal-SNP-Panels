@@ -1,0 +1,2 @@
+split	ranking	ld	classifier	panel_size	recall_A	recall_B	recall_C	balanced_accuracy	min_recall	accuracy	macro_f1	n_unassigned
+demo	js_hwe	global05	hwe_shrink	10	0.0	0.0	0.3333333333333333	0.1111111111111111	0.0	0.1111111111111111	0.08333333333333333	0.0

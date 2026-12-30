@@ -1,0 +1,7 @@
+truth	Barents	CS_SB_like	EG_NEG	Kara_like	SEG	West	UNASSIGNED
+Barents	4	0	0	0	0	0	0
+CS_SB_like	0	3	1	0	0	0	0
+EG_NEG	0	0	8	0	0	1	0
+Kara_like	0	2	0	3	0	0	0
+SEG	0	0	0	0	1	0	0
+West	0	0	2	0	0	10	0

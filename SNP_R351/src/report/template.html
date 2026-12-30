@@ -1,0 +1,940 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Атлас SNP R3.5.1 · Белый медведь и белуха</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#142f39;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;--ink:#103743;--teal:#006e67;--lite:#e4f4ef;--line:#d8e3e4;--muted:#526c76}
+main,.wide{width:min(1500px,95%);margin:auto}header{background:#0e303e;color:white}header .wide,.row,.switch,.flex,.inline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header .wide{padding:17px 0;justify-content:space-between}header b{font-size:21px;letter-spacing:-.6px}header small{color:#aacecd}.logo{width:38px;height:38px}button,select,input{font:inherit;accent-color:var(--teal);color:inherit}button,select,input[type=number]{background:white;border:1px solid #cad8da;padding:8px 12px;border-radius:8px;font-size:14px;max-width:100%;min-width:0}button,select,summary{cursor:pointer}button:hover,select:hover{border-color:#007972}button:disabled{opacity:.45;cursor:default}button.active,.switch button.active{background:var(--teal);color:white}button:focus-visible,select:focus-visible{outline:3px solid #e9b45f}header button{background:transparent;color:#dce9ec;border:0;font-weight:600;padding:10px 14px}header button.active{background:#d4f4e8;color:#073b39}nav{display:flex;gap:4px;flex-wrap:wrap}.switch{gap:3px;background:#e2ebec;padding:4px;border-radius:11px}.switch button{border:0;background:transparent;font-weight:600}.row{justify-content:space-between}.hero{padding:24px 0 14px}.hero h1{font-size:clamp(24px,3vw,34px);line-height:1.14;letter-spacing:-1px;margin:6px 0}h2,h3,p{margin:0}h2{font-size:21px;letter-spacing:-.45px}h3{font-size:16px;margin-bottom:8px}small,.note,.sub{color:var(--muted);font-size:13px}.note{margin:10px 0 2px;line-height:1.6}.tag{font-size:11px;font-weight:750;color:var(--teal);letter-spacing:1.3px;text-transform:uppercase}.box,.tile,.toolbar{border:1px solid var(--line);background:white;border-radius:15px;padding:20px;margin:14px 0;min-width:0}.box+.box{margin-top:18px}.toolbar{margin:0 0 14px;padding:13px 17px;display:flex;gap:12px 18px;align-items:end;flex-wrap:wrap}.toolbar .sub{margin-left:auto;align-self:center}.flex{gap:8px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}.tile{text-align:left;display:flex;flex-direction:column;align-items:stretch;gap:5px;margin:0;padding:16px;position:relative;color:var(--ink)}.tile.sel{background:var(--ink);border-color:var(--ink);color:white}.sel small,.sel .tag{color:#a6e5d8}.tile b{font-size:26px;letter-spacing:-.8px;line-height:1.3}.tile strong{font-weight:650}.tile small{margin-top:auto}.tile .score{font-weight:650;font-size:15px}.tile.sel:after{position:absolute;right:14px;top:13px;content:'✓';color:#85ebc8}.line{height:5px;background:#dae6e7;border-radius:5px;overflow:hidden;margin:6px 0}.line i{display:block;height:100%;background:#009788}.sel .line{background:#42606a}.sel .line i{background:#77d3b7}.section{padding:9px 0 13px}.field{display:inline-flex;flex-direction:column;gap:4px;min-width:0;max-width:100%;font-size:12px;color:var(--muted);font-weight:600}.field select{color:var(--ink);font-weight:500;max-width:min(100%,420px)}input[type=number]{width:78px}.two{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:17px}.two>div{min-width:0}.sc{overflow:auto;max-height:480px;border:1px solid #e1e9ea;border-radius:9px}table{border-collapse:separate;border-spacing:0;font-size:13px;width:100%;text-align:right;white-space:nowrap}td,th{padding:8px 10px;border-bottom:1px solid #e8efef}th{background:#edf3f3;position:sticky;top:0;z-index:2;font-weight:600;color:#405e66}td:first-child,th:first-child{text-align:left}tbody tr:last-child td{border:0}tbody tr:hover{background:#eff9f7}td button,th button{font-size:inherit;padding:2px 5px}summary{font-weight:600;color:var(--teal);padding:10px 0}details{margin-top:10px}details p{margin:8px 0;font-size:14px;color:var(--muted)}.meta{color:#39606a;background:#e7f0f0;padding:10px 14px;border-radius:9px;font-size:13px;margin:10px 0}.warning{background:#fff2d9;color:#785015}.chart{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:16px;margin-top:14px}.canvas{width:100%;height:360px;display:block;touch-action:pan-y}.legend{height:360px;overflow:auto;border-left:1px solid var(--line);padding-left:12px}.legend label{display:flex;align-items:center;gap:5px;font-size:12.5px;cursor:pointer;padding:4px 0}.legend label:hover,.legend .hover{background:#e7f4ef}.legend span{width:13px;height:4px;flex:none}.legend b{margin-left:auto;font-size:12px;white-space:nowrap}.tip{position:fixed;z-index:10;background:#0e303e;color:white;border-radius:10px;padding:10px 13px;font-size:13px;pointer-events:none;max-width:min(350px,92vw);box-shadow:0 4px 16px #1234}.tip:empty{display:none}.badge{display:inline-block;border-radius:6px;padding:4px 8px;background:#e0f1ee;font-size:12px;color:#08645c}.matrix{max-height:72vh;overflow:auto;margin-top:12px;border:1px solid var(--line);border-radius:10px}.matrix td,.matrix th{font-size:12px;padding:4px;text-align:center}.matrix td:first-child,.matrix th:first-child{position:sticky;left:0;background:#f5f9f9;z-index:1;text-align:left;max-width:265px;white-space:normal;min-width:220px}.matrix th:first-child{z-index:4}.matrix td:not(:first-child){padding:2px;cursor:pointer}.matrix canvas{display:block}.matrix th button{border:0;background:none;padding:4px 0}.matrix tr:hover td:first-child{color:#00786b;background:#deefeb}.matrix td:hover:not(:first-child){outline:2px solid #dc7f32;outline-offset:-2px}.scale{display:inline-block;width:130px;height:10px;background:linear-gradient(to right,#f4f6ef,#a5ded0,#26988f,#103851);border-radius:6px}#focus{min-height:42px}.nowrap{flex-wrap:nowrap}a{color:var(--teal)}footer{padding:20px 0 40px;color:var(--muted);font-size:12px}input[type=range]{width:min(360px,70vw)}.num{font-size:24px;font-weight:700}.charthead{align-items:end}.compact{font-size:13px}.charthead h2{max-width:730px}.selected{background:#dbefeb}.push{margin-left:auto}.matrix td.hit{box-shadow:inset 0 0 0 2px #db8731}dialog{width:min(1080px,96vw);max-height:90vh;border:0;border-radius:16px;padding:20px;color:var(--ink)}dialog::backdrop{background:#0c273780}dialog .box{border:none;padding:0}.toolrow{margin-top:12px}.stick{position:sticky;top:0;z-index:4;background:white;padding-bottom:8px}.fit{display:flex;flex-wrap:wrap;gap:8px;align-items:end}#mini{width:100%;height:240px}
+@media(max-width:1050px){.two{grid-template-columns:1fr}.chart{grid-template-columns:1fr}.legend{height:180px;border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));padding:5px 10px;align-content:start;column-gap:14px}.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.box,.tile{padding:12px}.tiles{grid-template-columns:1fr 1fr;gap:7px}.tile b{font-size:22px}.tile .tag{letter-spacing:0;font-size:10px;padding-right:10px}.tile .score,.tile small,.tile strong{font-size:12px}.tile.sel:after{right:7px;top:8px}header button,.switch button{padding:8px;font-size:13px}.canvas{height:310px}.toolbar{gap:8px}.matrix td:first-child,.matrix th:first-child{max-width:138px;min-width:135px}.field{width:100%}.hero{padding-top:15px}.toolbar .sub{margin:0}h2{font-size:19px}.sc{max-height:380px}.switch{max-width:100%}}
+.fit{max-width:100%;min-width:0}.field select{height:39px;min-height:39px;padding:4px 8px;line-height:1.35;text-overflow:ellipsis}.tag{font-variant-numeric:normal}.matrix td canvas{margin:auto}.tile .tag{padding-right:12px}.matrix th{z-index:3}.matrix td{max-width:110px}.legend label{min-height:27px}.sc td:first-child{position:sticky;left:0;background:white;z-index:1}.sc th:first-child{left:0;z-index:3}.legend input{flex-shrink:0}.sc tr:hover td:first-child{background:#eff9f7}.row.charthead select{max-width:min(100%,465px)}
+@media(max-width:620px){.fit,.fit select,.row.charthead .fit{width:100%}.tag{font-size:10px}.tile b{font-size:20px}.legend{grid-template-columns:minmax(0,1fr)}.sc td:first-child,.sc th:first-child{max-width:155px;white-space:normal;overflow-wrap:anywhere}.matrix th:first-child,.matrix td:first-child{min-width:125px;max-width:125px;overflow-wrap:anywhere}.tile{overflow-wrap:anywhere}.toolbar{padding:10px}.tile .tag{letter-spacing:0}}
+.field select{font:14px Arial,sans-serif;padding:0 10px}#quality{width:100%;height:210px}.tag.rho{text-transform:none}#pairDetail .tile .tag{text-transform:none;letter-spacing:.45px;font-size:13px}
+
+.charthead .fit{max-width:100%}
+.methodStep{display:grid;grid-template-columns:39px minmax(0,1fr) 39px;gap:4px 6px;align-items:center;width:100%;min-width:0}
+.methodStep>label{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:600;align-items:center}
+.methodStep>label span{font-weight:500}
+.methodStep button{display:grid;place-items:center;padding:0;height:39px;width:39px;background:#e4f4ef;border-color:#bdded5;color:var(--teal);touch-action:manipulation}
+.methodStep button:hover,.methodStep button:focus-visible{background:var(--teal);color:white}
+.methodStep button:active{background:var(--ink)}
+.row.charthead .methodStep select{display:block;max-width:100%;width:100%;height:39px;padding:0 7px;font:14px Arial,sans-serif;text-overflow:ellipsis}
+#plot0 .charthead .fit{width:min(100%,555px)}
+#plot1 .charthead .fit{width:min(100%,711px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+#plot1 .charthead .fit .field select{width:100%}
+@media(max-width:780px){#plot1 .charthead .fit{grid-template-columns:1fr}#plot0 .charthead .fit{width:100%}}
+header button{padding:9px 11px}.row .switch{flex-shrink:0}.hero .switch{order:-1}.hero{justify-content:flex-start;gap:24px}.hero h1{font-size:28px}.hero .switch button{padding:13px 15px}.hero .switch{background:#dce7e7}.sc td{font-variant-numeric:tabular-nums}.fit .field{flex:1 1 152px}.fit .field select{width:100%;max-width:100%}.fit .field:first-child{flex-basis:260px}.badge{font-weight:600}.tiles .tile{min-width:0}.charthead .fit{min-width:0}.toolbar{align-items:center}.hero .tag{font-size:11px}.meta{line-height:1.55}.hero .switch{max-width:100%}.matrix td:first-child{width:220px}#allpairs .sc td:nth-child(2){text-align:left}#pairDetail+.box{margin-top:0}.sub{line-height:1.6}#sctrl .field{width:100%;flex:auto}#sctrl .field select{width:100%}.legend label{line-height:1.3}#page .toolbar .field select{max-width:100%}
+@media(max-width:700px){.hero{gap:10px;padding-top:12px}.hero h1{font-size:23px}.hero .switch button{padding:10px}header button{font-size:12px;padding:7px}.matrix td:first-child,.matrix th:first-child{min-width:128px;width:128px;max-width:128px}nav{gap:1px}header .wide{padding:8px 0;gap:5px}.logo{height:28px;width:28px}.tiles{grid-template-columns:1fr}.tile b{font-size:22px}.tile{gap:3px}.hero .switch{width:100%}.hero .switch button{flex:1}.row .switch{flex-shrink:1}.field select{min-width:0}.fit{width:100%}}
+.outerctrl{margin-bottom:14px;justify-content:flex-start}.band{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:14px}.band .field select{max-width:100%;width:100%}.grow{flex:1 1 230px;min-width:0}.band button,.band select{min-height:39px}.band .switch button{min-height:31px}.band .switch{margin-bottom:0}.amstat{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0;border-radius:12px;background:#eef5f4;gap:1px;overflow:hidden}.amstat>div{padding:10px 16px;border-left:1px solid #fff;line-height:1.28}.amstat b{display:block;color:var(--ink);font-size:23px;letter-spacing:-.7px}.amstat small{font-size:12px}.amstat div:nth-child(2) b,.green{color:#007968}.amstat div:nth-child(3) b,.orange{color:#bf581f}.amstat div:nth-child(4) b{color:#465885}.rankkey{display:inline-block;width:94px;height:10px;background:linear-gradient(to right,#c7e9dd,#42b3a5,#087677,#123553);border-radius:8px}.box canvas.vis{display:block;width:100%;touch-action:pan-y}.overview{height:55px;cursor:crosshair}.sm{font:12px system-ui;color:var(--muted)}.chipdot{display:inline-block;border-radius:50%;width:10px;height:10px;margin:0 6px 0 0}.amrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.amrow input[type=range]{flex:1;min-width:68px;width:auto}.amrow select,.amrow button{padding:6px 9px;font-size:13px}.amrow .field{flex-direction:row;align-items:center}.amrow input[type=search]{border:1px solid #cad8da;border-radius:7px;padding:7px;font:13px system-ui;min-width:0;max-width:100%}.box .amrow+.amrow{margin-top:8px}.navmini{margin:8px 0 12px}.heatwrap{max-height:68vh;overflow:auto;position:relative;scrollbar-gutter:stable;border:1px solid #dde7e8;border-radius:9px}.heatwrap canvas{cursor:crosshair}#guide{position:sticky;top:0;z-index:1;background:white;height:33px}.heatwrap #heat{display:block}.alignTitle{margin:0 0 12px}.amread{min-height:46px;background:#f1f6f7;border-radius:7px;margin:9px 0 0;padding:9px 12px;font-size:13px;overflow-wrap:anywhere}.sizepick{display:flex;align-items:center;gap:5px}.sizepick button{padding:7px 10px}.sizepick select{max-width:260px;width:100%}.sizepick .field{flex:1}.duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}.duo .box{margin:0}.key{font-size:13px;display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);margin:10px 0}.key span{display:inline-flex;align-items:center}.duo canvas{cursor:crosshair;height:350px}.duo h2{font-size:19px}.duo .note{margin-top:6px}.duo .amread{min-height:62px}#abox .field select{max-width:100%}.lozenge{background:#e2f1ed;color:#006456;font-size:13px;font-weight:600;display:inline-block;border-radius:7px;padding:6px 10px}.notesplit{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}.notesplit>div{padding:14px;border:1px solid #dee8e7;border-radius:10px}.notesplit b{display:block;margin-bottom:6px}.notesplit>div:last-child{background:#e6f4f0;border-color:#e6f4f0}.notesplit p{font-size:14px}.heatlabel{max-width:100%;overflow-wrap:anywhere}.readsel{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}.amrow input,.navmini button{accent-color:var(--teal)}.snpnav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.snpnav .switch{max-width:100%}.snpnav button{font-size:14px}.chctrl{display:flex;gap:6px;align-items:center}.chctrl select{width:100%;min-width:0}.chctrl button{padding:5px 10px}.chctrl>label{flex:1 1 0}.band label.field>span{display:block;margin-bottom:0}.heatwrap canvas{max-width:100%}
+@media(max-width:1000px){.duo,.notesplit{grid-template-columns:1fr}.amstat{grid-template-columns:1fr 1fr}.duo canvas{height:320px}}
+@media(max-width:640px){.band{gap:7px}.band .field{max-width:100%}.band .grow{flex-basis:100%}.amstat>div{padding:9px}.amstat b{font-size:19px}.amrow{gap:5px}.duo canvas{height:310px}.amrow .field{flex-wrap:wrap}.snpnav .switch,.band .switch{width:100%}.snpnav button,.band .switch button{flex:1;font-size:12px;padding:8px}.amrow input[type=search]{width:143px}.amread{font-size:12px}.amrow .push{margin-left:0}.navmini{gap:6px}.snpnav small{display:none}.band .field select{max-width:100%}.chctrl button{padding:4px 8px}.hero h1{letter-spacing:-.5px}}
+@media(max-width:640px){.alignTitle .switch{display:grid;width:100%}.alignTitle .switch button{padding:7px;line-height:1.2;font-size:13px;width:100%}.navmini .field select{height:34px}.heatwrap{max-height:68vh}.amrow .field{display:inline-flex}}
+
+.treebar{margin:12px 0 6px;padding:12px 15px;background:#f6faf9;border:1px solid #dfeae8;border-radius:10px}
+.treetools,.threshold,.treecheck{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.treetools{gap:10px 24px}.treecheck{font-weight:650;color:#0f484a;cursor:pointer}.treecheck input{width:16px;height:16px;margin:0}
+.threshold input[type=range]{width:145px;margin:0 6px}.threshold b{min-width:34px;color:#00766b}
+.taright{margin-left:auto;gap:6px}.taright button,#focusRow button{font-size:13px;padding:6px 10px}.taright button:first-child{color:white;background:#096f67;border-color:#096f67}
+.treeHint{margin-top:7px;line-height:1.55;font-size:13px;color:#526c76}.treeHint:empty{display:none}.treeHint b{color:#17414d}
+.heatwrap.hasTree canvas.vis{min-width:795px;max-width:none}.heatwrap.hasTree{max-width:100%}.heatwrap.hasTree #guide{background:#f0f5f5}
+#treePairsList.filtered tr.low{display:none}#treePairsList td:nth-child(2),#treePairsList td:nth-child(3),#treePairsList th:nth-child(2),#treePairsList th:nth-child(3){text-align:left;white-space:normal;min-width:160px}#treePairsList td:first-child button{color:#007268;font-weight:650}
+@media(max-width:900px){.taright{margin-left:0}.treebar{padding:10px}.threshold input[type=range]{width:100px}.taright button{font-size:12px;padding:6px}.treeHint{font-size:12px}}
+
+.gapGrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(340px,1fr);gap:14px;align-items:stretch}
+.gapGrid .box,.gapGrid .box+.box{margin:0}.gapHead .band{margin:0 0 8px;align-items:end}.gapHead .gapfilters{border-top:1px solid #e8efef;margin-top:12px;padding-top:12px;align-items:center}
+.gapHead .band>.grow:nth-child(2){flex:1.55 1 270px}.gapHead .chctrl select{width:100%;max-width:100%}.gapHead .chctrl .field{display:flex}
+#gapCanvas{height:375px;cursor:crosshair}#gapCard h3{margin:12px 0 6px;font-size:14px}.gapbig{font-size:28px;letter-spacing:-.7px;font-weight:720;color:#113e49;margin:7px 0 11px}.gapbig small{font-weight:500;letter-spacing:0;margin-left:6px}
+.gapmethod{display:grid;grid-template-columns:24px minmax(0,1fr) 68px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #e2ebec;font-size:14px}.gapmethod b{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#d9f0e9;color:#00796b}.gapmethod+.gapmethod b{background:#eee9fb;color:#6356ad}.gapmethod strong{text-align:right}
+.gapstat{font-size:13px;border-radius:8px;background:#eff5f5;color:#365662;padding:9px 11px;margin:6px 0;line-height:1.6}
+.gaprep{display:grid;grid-template-columns:16px minmax(0,1fr) 95px;align-items:center;font-size:12px;line-height:21px;color:#405761}.gaprep>div{height:8px;position:relative;background:#eff3f5;border-radius:4px}.gaprep>div:after{content:'';position:absolute;left:50%;top:-4px;height:16px;background:#96adb2;width:1px}.gaprep i{height:8px;display:block;position:absolute;border-radius:3px}.gaprep b{font-weight:550;text-align:right}.gapfoot{margin-top:13px}.gapfoot button{width:100%;background:#eef7f6;color:#086b64;border-color:#c1e1dc;font-weight:650}
+#gapTable .sc,.gapGrid~section .sc{margin-top:12px}#gapTable td:nth-child(3),#gapTable td:nth-child(5),.gapGrid~section .sc td:nth-child(6){text-align:left;white-space:normal;min-width:170px}.gapGrid~section .sc th{text-align:left}.gapGrid~section .sc td button{font-weight:600;min-width:56px}
+@media(max-width:1020px){.gapGrid{grid-template-columns:1fr}.gapHead .gapfilters .push{margin-left:0}}
+@media(max-width:640px){.snpnav .switch button{padding:7px 4px;font-size:11.5px}.gapHead .gapfilters .field{flex:1 1 120px}.gapHead .band>.grow:nth-child(2){flex-basis:100%}#gapCanvas{height:306px}.gapGrid .key{gap:7px;font-size:12px}.gapGrid h2{font-size:17px}.gapGrid .row button{padding:5px 8px;font-size:12px}.gapHead .band .switch{width:100%}}
+</style>
+<header><div class="wide"><div class="inline"><svg class="logo" viewBox="0 0 44 44" fill="none" stroke="#8be4d2" stroke-width="3" stroke-linecap="round"><path d="M6 7C31 7 13 37 38 37M6 37C31 37 13 7 38 7"/><path d="M10 14v16M16 18v8M28 18v8M34 14v16" stroke="#e0f5ee" stroke-width="2"/></svg><b>Атлас SNP</b><small>R3.5.1</small></div><nav id="nav"></nav></div></header>
+<main><div id="hero"></div><div id="page">Подготовка данных…</div><footer>Минимальные панели SNP · R3.5.1 · 26 декабря 2026 г. &nbsp; / &nbsp; Все данные встроены в отчёт. Работа без подключения к интернету.</footer></main><div class="tip" id="tip"></div><dialog id="modal"><div class="row stick"><b id="mt"></b><button onclick="$('modal').close()">Закрыть ×</button></div><div id="md"></div></dialog>
+<script>
+const $=id=>document.getElementById(id), ar=n=>Array.from({length:n},(_,i)=>i),sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>a.length?sum(a)/a.length:null,sd=a=>Math.sqrt(sum(a.map(x=>(x-avg(a))**2))/(a.length-1)),num=(n,k=2)=>n==null||!Number.isFinite(n)?'—':n.toFixed(k).replace('.',','),pct=(v,k=2)=>v==null?'—':num(100*v,k)+'%',fmt=n=>n.toLocaleString('ru-RU'),pp=x=>x==null?'—':(x>0?'+':'')+num(100*x)+' п. п.',tab=(h,b)=>'<div class="sc"><table><thead><tr>'+h.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+b.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>',opt=(a,v)=>a.map((x,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+x+'</option>').join(''),sel=(title,a,v,js,id='')=>'<label class="field">'+title+'<select id="'+id+'" onchange="'+js+'">'+opt(a,v)+'</select></label>',btn=(name,js,on=false)=>'<button class="'+(on?'active':'')+'" onclick="'+js+'">'+name+'</button>',sw=(a,v,fn)=>'<div class="switch">'+a.map((s,i)=>btn(s,fn+'('+i+')',v==i)).join('')+'</div>',note=x=>'<p class="note">'+x+'</p>',details=(s,x)=>'<details><summary>'+s+'</summary>'+x+'</details>',bar=v=>'<div class="line"><i style="width:'+v*100+'%"></i></div>';
+const R=['Случайный отбор','Максимум ΔAF','Среднее попарное ΔAF','Минимум ΔAF','Среднеквадратичное ΔAF','Среднее сглаженное ΔAF','Дисперсия частоты аллеля','Макс. ΔAF одной группы против остальных','Макс. ΔAF при равных весах групп','Число частных аллелей','Сумма частот частных аллелей','Число фиксированных различий','Gₛₜ Нея','D Джоста','θ Вейра и Кокерхэма','Среднее попарное θ','Минимальное попарное θ','Максимальное попарное θ','Средний попарный Fₛₜ Хадсона','Минимальный Fₛₜ Хадсона','Максимальный Fₛₜ Хадсона','Общий Fₛₜ Хадсона','Критерий χ² Пирсона','G-критерий','V Крамера','F-критерий дисперсионного анализа','Критерий Фишера с равными весами','Критерий Краскела — Уоллиса','Индекс Розенберга','Взаимная информация при равных весах','Взаимная информация при наблюдаемых весах','Нормированная взаимная информация','Симметричная нормированная взаимная информация','Байесовская оценка одного SNP · ХВ','Байесовская оценка одного SNP · наблюдаемые генотипы'];
+for(let kind of ['аллели','генотипы ХВ','наблюдаемые генотипы'])for(let t of ['Расстояние Бхаттачарьи','Расстояние Хеллингера','Полная вариация','Макс. расхождение Кульбака — Лейблера','Расхождение Джеффриса','Расхождение Йенсена — Шеннона','Мера Чернова','Макс. расхождение Реньи, порядок 2',...(kind=='аллели'?[]:['Расстояние Вассерштейна'])])R.push(t+' · '+kind);
+const M=['Харди — Вайнберг со сглаживанием','Харди — Вайнберг','Наблюдаемые частоты генотипов','Логистическая регрессия L2','Гребневая классификация','Линейный метод опорных векторов','Метод опорных векторов с ядром RBF','Ближайшие соседи (kNN)','Ближайший центроид','Гауссовский наивный Байес','Случайный лес','Сверхслучайные деревья','Бустинг CatBoost','Бустинг XGBoost','Бустинг LightGBM'],shortM=['ХВ сгл.','ХВ','Частоты','Логит','Гребн.','Лин. SVM','RBF','kNN','Центр','Байес','Лес','Деревья','CatBoost','XGBoost','LightGBM'],LD=['Без фильтра','r² ≤ 0,5','Оба режима'],species=['Белый медведь','Белуха'],T=['Inner · разбиения','Outer · разбиения','Методы','Состав SNP','Проверка подбора','Inner ↔ Outer'],grp=['Все методы','Частоты аллелей','Дифференциация','Статистические критерии','Информация и ошибка','Расстояния по аллелям','Расстояния по генотипам ХВ','Расстояния по наблюдаемым генотипам'],edges=[0,1,12,22,28,35,43,52,61],family=(i,g)=>!g||i>=edges[g]&&i<edges[g+1],names=[['Баренцево море','Чукотское море и юг моря Бофорта¹','Восток и северо-восток Гренландии','Карское море¹','Юго-восток Гренландии','Запад'],['Залив Камберленд','Восточная Высокая Арктика','Гудзонов залив и Нунавик','Эстуарий реки Святого Лаврентия']];
+const allC=ar(15),allR=ar(61),allN=ar(22),F=ar(20),reps=ar(5),palette=['#00796b','#db6535','#3251bb','#ac3773','#77911e','#7946b1','#1883b0','#b28612','#784531','#264450','#c63747','#398435','#5865a3','#c74da1','#009daa'],color=i=>i<15?palette[i]:'hsl('+(i*137.508%360)+' 60% 42%)';
+let sp=0,page=0,outer=0,ld=1,old=2,met=0,D,S,G,N,K,metrics,B,pan,X,cache=[],db=[],dataSets=[],minBA=80,minR=0,active=0,showCI=false,rank=57,model=0,phase=0,group=0,ni=10,sortC=-1,view=0,plots=[],marks=[],limit=1,loaded=false;
+const ldNow=()=>outer?old:ld,showTip=(e,msg)=>{let t=$('tip');t.innerHTML=msg;t.style.left=Math.max(4,Math.min(innerWidth-t.offsetWidth-8,e.clientX+14))+'px';t.style.top=Math.max(4,Math.min(innerHeight-t.offsetHeight-8,e.clientY+14))+'px'},hide=()=>$('tip').textContent='',fold=j=>(1+Math.floor(j/4))+' · '+(1+j%4),lab=(r,l)=>R[r]+' · '+LD[l],zero=n=>Array(n).fill(0),dot=(a,b)=>sum(a.map((x,i)=>x*b[i]));
+function stats(v){let mean=v[0].map((_,i)=>avg(v.map(x=>x[i]))),err=mean.map((_,i)=>sd(v.map(x=>x[i])));return {v,mean,err}}
+function cmStats(mat){let n=G.map((_,i)=>sum(mat.slice(i*(K+1),(i+1)*(K+1)))),tp=G.map((_,i)=>mat[i*(K+2)]),pc=G.map((_,i)=>sum(G.map((_,j)=>mat[j*(K+1)+i]))),r=tp.map((x,i)=>n[i]?x/n[i]:null),ok=!r.includes(null);return [ok?avg(r):null,ok?Math.min(...r):null,sum(tp)/sum(n),...r,ok?avg(tp.map((x,i)=>2*x/(n[i]+pc[i]))):null]}
+function pool(q){let m=zero(K*(K+1));for(let a of q)if(a)a[3].forEach((x,i)=>m[i]+=x);return m}
+function getO(q){let n=q.filter(Boolean).length;if(!n)return null;let t=n==20?stats(reps.map(i=>cmStats(pool(q.slice(4*i,4*i+4))))):{mean:cmStats(pool(q)),v:null,err:null};return {...t,q,n}}
+function key(c,j){return 'SIZE__'+S[j]+'__'+D.C[c]}
+function init(){
+ D=db[sp];S=D.S;N=D.N;K=N.length;G=sp?D.G:['Баренц.','Чук. / Боф.','Вост. Гр.','Карск.','ЮВ Гр.','Запад'];metrics=['Сбалансированная точность (BA)','Минимальная полнота','Доля верных прогнозов',...G.map((x,i)=>'Полнота · '+names[sp][i].replace('¹','')),'Макро-F1'];if(met>=metrics.length)met=0;
+
+ if(!cache[sp]){let O={};for(let [k,q] of Object.entries(D.O))O[k]=getO(q);cache[sp]={O,raw:D.raw,grids:[]}}
+ B=cache[sp];B.A=grid(phase);
+
+ X=outer?allC.flatMap(c=>allN.map(j=>{let a=B.O[key(c,j)];return a?.n==20?{...a,c,j,k:key(c,j)}:null})).filter(Boolean):B.A.slice(ld*20130,(ld+1)*20130).filter(x=>x&&x.r>0);
+}
+
+function grid(h){
+ if(B.grids[h])return B.grids[h];
+ let raw=B.raw[h],size=K*(K+1),n=K+4;
+ return B.grids[h]=Array.from({length:40260},(_,i)=>{
+  let mean=zero(n),err=zero(n),offset=i*size*5;
+  for(let t=0;t<5;t++){
+   let start=offset+t*size,m=cmStats(raw.subarray(start,start+size));
+   for(let j=0;j<n;j++){let delta=m[j]-mean[j];mean[j]+=delta/(1+t);err[j]+=delta*(m[j]-mean[j])}
+  }
+  for(let j=0;j<n;j++)err[j]=Math.sqrt(Math.max(0,err[j])/4)
+  return {r:Math.floor(i/330)%61,l:Math.floor(i/20130),c:Math.floor(i/22)%15,j:i%22,mean,err,n:h?20:60,h,offset}
+ })
+}
+function cell(r,c,j,l=ld,h=phase){return r<0?{...B.O[key(c,j)],c,j,k:key(c,j)}:grid(h)[((l*61+r)*15+c)*22+j]}
+function expand(a){
+ if(a.q)return a;
+ let m=K*(K+1),q=reps.map(t=>[0,0,0,B.raw[a.h].subarray(a.offset+m*t,a.offset+m*(t+1))]);
+ return {...a,q,v:q.map(x=>cmStats(x[3]))}
+}
+
+const diff=(a,b)=>Math.abs(a-b)<1e-12?0:a-b,order=(a,b)=>diff(b.mean[0],a.mean[0])||diff(b.mean[1],a.mean[1])||a.j-b.j,bySize=(a,b)=>a.j-b.j||order(a,b),best=(xs,fn)=>xs.reduce((a,b)=>!a||fn(b,a)<0?b:a,null);
+function winners(){let min=best(X.filter(a=>a.mean[0]>minBA/100+1e-12&&a.mean[1]+1e-12>=minR/100),bySize),top=best(X,order),rec=best(X,(a,b)=>diff(b.mean[1],a.mean[1])||order(a,b));return [min,top,rec,...(outer?[{...B.O.BEST,k:'BEST'}]:[])]}
+const conf=a=>a.c==null?'Подбор по разбиениям':S[a.j]+' SNP',title=a=>a.c==null?'Подбор всех параметров':M[a.c],label=a=>conf(a)+' · '+title(a)+(a.k?'':' · '+R[a.r]),rangeS=a=>{let q=a.q.filter(Boolean).map(x=>x[2]);return Math.min(...q)==Math.max(...q)?q[0]+' SNP':Math.min(...q)+'–'+Math.max(...q)+' SNP'};
+
+function changeSpecies(i){gap.selected=-1;sp=i;am.f=0;met=0;active=0;ni=i?9:10;rank=i?21:57;resetPair();render()}
+function go(i){if(i==3&&page==3)snpTab=0;page=i;outer=+(i==4);if(i<2)phase=i;if(i==3&&snpTab==1&&!pairMode)phase=1;if(outer)phase=1;active=0;group=0;pf=0;render();scrollTo(0,0)}
+function mode(i){gap.selected=-1;phase=i;pf=0;am.f=0;render()}
+
+function render(){
+ pairToken++;
+ hide();plots=[];init();$('nav').innerHTML=[0,1,2,3,5].map(i=>btn(T[i],'go('+i+')',i==page||i==1&&page==4)).join('');
+
+ $('hero').innerHTML='<div class="hero row">'+sw(species,sp,'changeSpecies')+'<div><div class="tag">'+sum(N)+' особей · '+K+' групп</div><h1>'+['Inner · внутренние разбиения','Outer · внешние разбиения','Ранжирование × классификатор','Состав панелей SNP','Проверка правила выбора','Согласованность Inner и Outer'][page]+'</h1><p class="sub">'+['5 повторов × 4 внешних × 3 внутренних · 60 проверок на сочетание · 2 415 600 из 2 415 600','5 повторов × 4 части · 20 проверок на сочетание · 805 200 из 805 200','61 способ ранжирования · 15 классификаторов · 22 размера панели','Сравнение методов и разбиений · от 1 до 1 000 SNP в каждом списке','Выбор параметров в каждом из 20 разбиений · 380 из 382 стратегий с полной оценкой','Сравнение одних и тех же настроек на двух уровнях валидации'][page]+'</p></div></div>';
+ if(page==5){hm=null;return agreement()}
+ if(page==1||page==4)$('hero').innerHTML+='<div class="row outerctrl">'+sw(['Все сочетания','Проверка подбора'],+(page==4),'outerView')+'<small>'+(page==1?'Заданы ранжирование, LD, классификатор и размер.':'В каждом разбиении параметры выбраны по Inner до оценки на Outer.')+'</small></div>';
+
+ if(page==3){loadSNP();return}hm=null;
+ if(page==2){matrixPage();return}
+ $('page').innerHTML='<div class="row section"><h2>'+(outer?'Сравнение правил подбора':'Лучшие панели')+'</h2><div class="flex">'+(!outer?sel('Фильтрация LD',LD.slice(0,2),ld,'ld=+this.value;active=0;render()','ld'):'')+'<label class="compact">BA &gt; <input type="number" id="ba" min="0" max="100" step="0.1" value="'+minBA+'" onchange="minBA=bound(this);active=0;cards()"> %</label><label class="compact">Мин. полнота ≥ <input type="number" id="mr" min="0" max="100" step="0.1" value="'+minR+'" onchange="minR=bound(this);active=0;cards()"> %</label></div></div><div id="cards"></div><div id="detail"></div><div id="explore"></div>';
+ if(outer){active=3;$('page').insertAdjacentHTML('afterbegin',whyNested())}
+ cards();if(outer)nested();else charts();
+}
+function bound(el){return + (el.value=Math.max(0,Math.min(+el.value,100)))}
+function cards(){
+ let win=winners();if(!win[active])active=1;
+ $('cards').innerHTML='<div class="tiles">'+win.map((a,i)=>'<button class="tile '+(active==i?'sel':'')+'" '+(a?'onclick="active='+i+';cards()"':'disabled')+'><span class="tag">'+['Минимум по порогам','Максимум BA','Лучшая мин. полнота','Полный подбор'][i]+'</span>'+(a?'<b>'+(i==3?rangeS(a):conf(a))+'</b><strong>'+title(a)+'</strong>'+bar(a.mean[0])+'<div class="score">BA '+pct(a.mean[0])+' </div><small>Мин. полнота '+pct(a.mean[1])+'</small>'+(!outer?'<small>'+R[a.r]+'</small>':''):'<b>Нет панели</b><small>Уменьшите порог для поиска.</small>')+'</button>').join('')+'</div>'+note('Нажмите на карточку, чтобы изучить результат. Пороги действуют только на первую карточку. '+(outer?'Первые три карточки сравнивают 330 пар «размер × классификатор». Ранжирование и LD подбирались по Inner. В четвёртой карточке по Inner выбирали также размер и классификатор.':'Для каждого размера зафиксированы способ ранжирования, LD и классификатор. Случайный отбор оставлен для сравнения на графиках.'))+(phase?'<div class="meta warning">'+(outer?'Если выбрать размер и модель по показанным результатам Outer, их преимущество может быть завышено. Оценки заранее заданных правил подбора приведены ниже.':'Лидеры найдены по оценкам Outer. Их результат может быть завышен из-за перебора. Чтобы оценить саму процедуру выбора, переключитесь на «Проверку подбора».')+'</div>':'')+
+ details('Как считали показатели и выбирали панель',methodText())+(outer?'':audit());
+ $('detail').innerHTML=detail(win[active]);
+}
+function methodText(){return '<p>BA — средняя полнота групп с равными весами. Минимальная полнота — сначала наименьшая полнота среди групп в каждом повторе, затем среднее пяти минимумов. Доля верных прогнозов учитывает численность групп. Нераспознанные особи входят в число ошибок.</p>'+'<p>В одном повторе объединены прогнозы '+(phase?'четырёх тестовых частей, по одному прогнозу на особь':'12 внутренних частей, по три прогноза на особь')+'. Показатели рассчитаны по объединённым прогнозам каждого повтора, затем усреднены по пяти повторам. Макро-F1 — среднее гармонических средних точности и полноты по группам.</p><p>Минимум ищем среди сочетаний со средней BA строго выше порога и средней минимальной полнотой не ниже заданной. При одном размере сравниваем BA, затем минимальную полноту. При равной максимальной BA выбираем большую минимальную полноту, затем меньшую панель. При совпадении всех критериев показан один вариант. Состав маркеров определяли заново на обучающей части каждого разбиения.</p>'}
+function detail(a){
+ if(!a)return '';
+ a=expand(a);
+ let mean=a.mean,rr=G.map((x,i)=>[x+' · '+N[i],pct(mean[3+i]),...a.v.map(t=>pct(t[3+i],1))]),left;
+ {
+ let cm=pool(a.q),pc=G.map((_,i)=>sum(G.map((_,j)=>cm[j*(K+1)+i]))),u=sum(G.map((_,j)=>cm[(j+1)*(K+1)-1])),v=G.map((g,i)=>{let n=cm.slice(i*(K+1),(i+1)*(K+1));return [g,...n.slice(0,K+!!u).map((x,j)=>'<span style="background:rgba(10,150,130,'+(i==j?.1+.23*x/sum(n):0)+');padding:4px;font-weight:'+(i==j?700:400)+'">'+x+'</span>'),pct(n[i]/sum(n),1)]});
+ left='<h3>Какие группы перепутал классификатор</h3>'+tab(['Группа',...G,...(u?['Нет ответа']:[]),'Полнота'],[...v,['Точность',...pc.map((x,i)=>x?pct(cm[i*(K+2)]/x,1):'—'),...(u?['']:[]),'']])+note('Строки — исходные группы, столбцы — прогнозы. На диагонали верные ответы. Всего '+sum(cm)+' прогнозов, по '+(a.h===0?'15':'5')+' на особь.');
+ }
+ let blocks='<div class="two"><div>'+left+'</div><div><h3>Как менялось качество в пяти повторах</h3>'+tab(['Повтор','BA','Мин. полнота','Доля верных','Макро-F1'],[...a.v,mean].map((v,i)=>[i==5?'<b>Среднее</b>':i+1,...[0,1,2,3+K].map(j=>pct(v[j]))]))+note('Стандартное отклонение BA между повторами — '+num(100*a.err[0])+' п. п.')+'</div></div>';
+ let choices='';
+ if(a.k){
+ let freq={};a.q.forEach(x=>freq[x[0]]=1+(freq[x[0]]||0));let ix=Object.keys(freq).sort((x,y)=>freq[y]-freq[x]);
+ choices='<div class="meta">Самые частые варианты отбора · '+ix.filter(x=>freq[x]==freq[ix[0]]).slice(0,4).map(x=>lab(x>>1,x%2)+' ('+freq[x]+'/20)').join(' &nbsp; / &nbsp; ')+(ix.filter(x=>freq[x]==freq[ix[0]]).length>4?' и другие':'')+'</div>'+details('Отбор SNP и внешнее качество в 20 разбиениях',choiceTable(a.q));
+ }
+ return '<section class="box"><div class="tag">Выбранная панель</div><h2>'+(a.c==null?rangeS(a)+' · '+targetName(a.k):label(a)+(a.k?'':' · '+LD[a.l]))+'</h2>'+links(a)+choices+blocks+details('Полнота по группам в каждом повторе',tab(['Группа · особей','Среднее',1,2,3,4,5],rr))+details('Группы и численность',tab(['Код','Обозначение','Число особей'],G.map((s,i)=>[s,names[sp][i],N[i]]))+note(sp?'Группы определены по генетическим данным. Место отбора отдельной особи может отличаться от названия группы.':'¹ Группы генетического сходства. Географическое название условно.'))+'</section>';
+}
+function choiceTable(q){return tab(['Повтор · часть','Ранжирование','LD','Классификатор','SNP','BA Inner','Мин. Inner','BA Outer','Мин. Outer','Особей'],q.map((x,i)=>x?[fold(i),R[x[0]>>1],LD[x[0]%2],M[x[1]],x[2],pct(x[4]),pct(x[5]),...cmStats(x[3]).slice(0,2).map(v=>pct(v)),sum(x[3])]:[fold(i),'Порог не достигнут','—','—','—','—','—','—','—','—']))+note('Inner объединяет три части подбора. Outer показывает результат на отложенных особях. Для полного повтора объединяют четыре части до расчёта метрик.')}
+function targetName(k){
+ if(k=='BEST')return 'Полный подбор';if(k[0]=='P')return 'Пороги BA / полноты · '+k.slice(1)+' / '+({P80:70,P90:80,P95:90,P99:95})[k]+'%';
+ let [t,x,y]=k.split('__'),l=LD[+(x=='global05')];return t=='BEST'?'Подбор · '+l:t=='MODEL'?M[D.C.indexOf(x)]+' · подбор размера':t=='LD'?M[D.C.indexOf(y)]+' · '+l:M[D.C.indexOf(y)]+' · '+x+' SNP'
+}
+function modal(t,b){$('mt').textContent=t;$('md').innerHTML=b;hide();$('modal').showModal()}
+function strategy(k){let a=B.O[k];modal(targetName(k),a?.n==20?detail({...a,k}):'<p class="meta warning">Доступно '+(a?.n||0)+' из 20 разбиений. Общая оценка не рассчитана.</p>'+choiceTable(D.O[k]))}
+function strategies(){return '<section class="box"><h2>Все 382 стратегии подбора</h2>'+note('Изучите результаты с фиксированной моделью, режимом LD или порогами, заданными до проверки. Для каждой полной серии доступна матрица ошибок.')+'<div class="fit toolrow">'+sel('Стратегия',Object.keys(D.O).map(k=>targetName(k)+' · '+(B.O[k]?.n||0)+'/20'),0,'','strat')+btn('Показать результат',"strategy(Object.keys(D.O)[$('strat').value])")+'</div>'+details('Сравнить подбор с фильтрацией LD и без неё',tab(['Классификатор','BA без LD','BA при r² ≤ 0,5','Разница','Мин. полнота без LD','При r² ≤ 0,5'],[-1,...allC].map(i=>{let [a,b]=['none','global05'].map(l=>B.O[i<0?'BEST__'+l:'LD__'+l+'__'+D.C[i]]).map(x=>x?.n==20?x.mean:[]);return [i<0?'Полный подбор':M[i],pct(a[0]),pct(b[0]),pp(a.length&&b.length?b[0]-a[0]:null),pct(a[1]),pct(b[1])]}))+note('Размер и ранжирование подбирались заново в каждом режиме. Прочерк означает неполную серию.'))+'</section>'}
+function controls(){return sel('Метрика',metrics,met,'met=+this.value;refresh()','metric')}
+function refresh(){if(page==2)matrixPage();else charts()}
+function charts(){
+ plots=[];
+ $('explore').innerHTML='<div class="toolbar">'+controls()+'<label class="compact"><input type="checkbox" id="ci" '+(showCI?'checked':'')+' onchange="showCI=this.checked;redraw()"> 95% ДИ по повторам</label>'+btn('Открыть «Методы» →','go(2)')+'</div>'+details('Что означает интервал на графиках','<p>Ориентировочный 95% доверительный интервал среднего по случайным разбиениям одной выборки. Использована формула среднего ± 2,776 × SD / √5 для пяти полных повторов, с ограничением шкалы от 0 до 100%. Интервал описывает только чувствительность к разбиению при допущении независимости повторных рандомизаций. Повторно использованы те же животные. Интервал не оценивает перенос на новую популяцию.</p>')+
+ '<div id="plot0"></div><div id="plot1"></div>'+details('Как читать названия методов','<p>ΔAF — абсолютная разность частот аллеля. ХВ — равновесие Харди — Вайнберга. Для расстояний указано, какие распределения сравниваются. Наблюдаемые генотипы рассчитаны по данным, генотипы ХВ — по частотам аллелей. LD ограничивает корреляцию между маркерами. Названия программ и обозначения статистик сохранены.</p>');
+ plot(0);plot(1)
+}
+function stepControl(k){
+ const [id,title,items,v,what]=k===0?['rank','Ранжирование',R,rank,'способ ранжирования']:['model','Классификатор',M,model,'классификатор'];
+ function arrow(d){
+  const text=(d<0?'Предыдущий ':'Следующий ')+what;
+  return '<button type="button" id="'+id+(d<0?'Prev':'Next')+'" aria-label="'+text+'" title="'+text+'" aria-controls="'+id+' can'+k+'" onclick="stepMethod('+k+','+d+')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20 '+(d<0?'M11 5L4 12L11 19':'M13 5L20 12L13 19')+'"/></svg></button>'
+ }
+ return '<div class="methodStep"><label for="'+id+'">'+title+'<span aria-live="polite">'+(v+1)+' из '+items.length+'</span></label>'+arrow(-1)+'<select id="'+id+'" title="'+items[v]+'" onchange="stepMethod('+k+',0)">'+opt(items,v)+'</select>'+arrow(1)+'</div>'
+}
+function stepMethod(k,d){
+ const id=k===0?'rank':'model',sel=$(id),n=sel.options.length,v=(sel.selectedIndex+d+n)%n,focus=id+(d<0?'Prev':d>0?'Next':'');
+ const state=new Map(plots[k].series.map(s=>[s.i,s.on]));
+ if(k===0)rank=v;else model=v;
+ hide();plot(k,state);$(focus).focus({preventScroll:true})
+}
+function plot(k,state){
+ let root=$(k==2?'allplot':'plot'+k),ids=k==1?allR.filter(i=>family(i,group)):allC;
+ let series=ids.map(i=>({i,name:k==1?R[i]:M[i],a:allN.map(j=>cell(k==1?i:k==2?-1:rank,k==1?model:i,j)),on:state?.get(i)??true}));let valid=x=>x?.mean[met]!=null;
+ let hdr=k==2?'Классификаторы с подбором ранжирования':k==0?'Один способ ранжирования · все классификаторы':'Один классификатор · все способы ранжирования';
+ root.className='box';root.innerHTML='<div class="row charthead"><h2>'+hdr+'</h2><div class="fit">'+(k==2?'':stepControl(k)+(k==1?sel('Группа методов',grp,group,'group=+this.value;plot(1)','group'):''))+'</div></div><div class="row toolrow"><small>'+metrics[met]+' · '+(outer?LD[old]:LD[ld])+'</small><div class="flex">'+btn('Все','toggle('+k+',1)')+btn('Пять лидеров','toggle('+k+',2)')+btn('Скрыть','toggle('+k+',0)')+btn('Таблица','plotTable('+k+')')+'</div></div><div class="chart"><canvas class="canvas" id="can'+k+'"></canvas><div class="legend" id="leg'+k+'"></div></div><div class="note" id="read'+k+'"></div>'+note('Наведите курсор на линию или название. Щелчок по точке открывает матрицу ошибок и результаты по повторам. Размер панели показан в логарифмической шкале. '+(outer?'Для каждой точки ранжирование и LD выбраны по Inner.':'Все точки рассчитаны по '+(phase?20:60)+' разбиениям.'));
+ let p=plots[k]={k,series,valid,hot:null,j:-1,can:$('can'+k)};legend(p);draw(p);
+ let pointer=e=>{let b=p.can.getBoundingClientRect(),u=e.clientX-b.left,v=e.clientY-b.top,j=allN.reduce((a,j)=>Math.abs(p.x(j)-u)<Math.abs(p.x(a)-u)?j:a),ss=series.filter(s=>s.on&&valid(s.a[j])),dy=s=>Math.abs(p.y(s.a[j].mean[met])-v);let near=best(ss,(a,b)=>dy(a)-dy(b));p.hot=near?.i;p.j=j;draw(p);if(!near){hide();return null}let a=near.a[j],ci=a.err?.[met]*2.776/Math.sqrt(5),m=a.mean[met];showTip(e,near.name+'<br><b>'+S[j]+' SNP · '+pct(m)+'</b> · '+a.n+'/'+(phase?20:60)+(showCI&&a.err?'<br>95% ДИ '+pct(Math.max(0,m-ci))+' – '+pct(Math.min(1,m+ci)):'')+'<br>BA '+pct(a.mean[0])+' · Мин. полнота '+pct(a.mean[1]));return a};
+ p.can.onpointermove=pointer;p.can.onpointerleave=()=>{p.hot=null;p.j=-1;hide();draw(p)};p.can.onclick=e=>{let a=pointer(e);if(a)openPoint(a)};
+}
+function openPoint(a){
+ if(!a)return;
+ modal(label(a),detail(a))
+}
+function plotTable(k){let p=plots[k];modal(metrics[met]+' · '+(outer?'Nested':phase?'Outer':'Inner'),tab(['Метод',...S.map(i=>i+' SNP')],p.series.filter(s=>s.on).map(s=>[s.name,...s.a.map(x=>p.valid(x)?pct(x.mean[met])+(outer?' ('+x.n+')':''):'—')]))+note(outer?'В скобках число внешних разбиений.':'Каждая оценка по '+(phase?20:60)+' разбиениям.'))}
+function legend(p){
+ let el=$('leg'+p.k);el.innerHTML=p.series.map((s,i)=>'<label><input type="checkbox" '+(s.on?'checked':'')+' '+(s.a.some(p.valid)?'':'disabled')+'><span style="background:'+color(s.i)+'"></span>'+s.name+'<b></b></label>').join('');
+ [...el.children].forEach((l,i)=>{let s=p.series[i];l.onpointerenter=()=>{p.hot=s.i;draw(p)};l.onpointerleave=()=>{p.hot=null;draw(p)};l.firstChild.onchange=e=>{s.on=e.target.checked;draw(p)}})
+}
+function toggle(k,v){let p=plots[k],top=[...p.series].sort((a,b)=>peak(b)-peak(a)).slice(0,5);function peak(s){return Math.max(-1,...s.a.filter(p.valid).map(x=>x.mean[met]))}p.series.forEach(s=>s.on=v==1||v==2&&top.includes(s));legend(p);draw(p)}
+function redraw(){plots.forEach(draw)}
+function canvas(el){let w=el.clientWidth,h=el.clientHeight,d=devicePixelRatio||1;el.width=w*d;el.height=h*d;let c=el.getContext('2d');c.scale(d,d);c.font='12px Arial, sans-serif';return [c,w,h]}
+function draw(p){
+ let [c,w,h]=canvas(p.can),{series,k,valid,hot}=p,visible=series.filter(s=>s.on),ok=visible.filter(s=>s.a.some(valid)),x=p.x=j=>42+(w-63)*Math.log10(S[j])/3,y=p.y=v=>h-50-(h-66)*Math.max(0,Math.min(1,v)),line=(a,b,d,e,col)=>{c.strokeStyle=col;c.beginPath();c.moveTo(a,b);c.lineTo(d,e);c.stroke()};
+ c.fillStyle='#516975';c.textAlign='right';for(let i=0;i<=5;i++){let v=y(i/5);line(42,v,w-20,v,'#dde7e8');c.fillText(i*20+'%',37,v+4)}
+ c.textAlign='center';let last=-100;allN.forEach(j=>{if((x(j)-last>(w>680?29:36)&&x(21)-x(j)>33)||j==21){last=x(j);c.fillText(S[j],x(j),h-30)}});c.fillText('Число SNP',w/2,h-6);
+ if(p.j>=0)line(x(p.j),15,x(p.j),h-50,'#91a9b1');
+ if(!ok.length)c.fillText(visible.length?'Нет оценок при этих условиях':'Выберите линии в легенде',w/2,h/2);
+ for(let s of [...ok].sort((a,b)=>(a.i==hot)-(b.i==hot))){
+ let b=s.i==hot,fade=hot!=null&&!b,clr=color(s.i),seg=[];c.strokeStyle=c.fillStyle=clr;c.lineWidth=b?3:1.7;
+ function paint(){if(!seg.length)return;let v=j=>s.a[j].mean[met];if(showCI&&!fade){let sub=[];function fill(){if(!sub.length)return;c.globalAlpha=b?.19:Math.min(.12,1.2/ok.length);c.beginPath();for(let t of [1,-1])for(let j of (t==1?sub:[...sub].reverse()))c.lineTo(x(j),y(v(j)+t*s.a[j].err[met]*2.776/Math.sqrt(5)));c.closePath();c.fill();if(sub.length==1){let j=sub[0],e=s.a[j].err[met]*2.776/Math.sqrt(5);c.fillRect(x(j)-2,y(v(j)+e),4,y(v(j)-e)-y(v(j)+e))}sub=[]}for(let j of seg)if(s.a[j].err)sub.push(j);else fill();fill()}
+ c.globalAlpha=fade?.08:b?1:ok.length>24?.52:.84;c.beginPath();for(let j of seg)c.lineTo(x(j),y(v(j)));c.stroke();for(let j of seg){if(!outer&&!b&&ok.length>24&&seg.length>1)continue;c.beginPath();c.arc(x(j),y(v(j)),b&&j==p.j?5:b?3.3:2.1,0,7);if(outer&&s.a[j].n<20){c.fillStyle='white';c.fill();c.stroke();c.fillStyle=clr}else c.fill()}seg=[]}
+ allN.forEach(j=>valid(s.a[j])?seg.push(j):paint());paint()
+ }
+ c.globalAlpha=1;[...$('leg'+k).children].forEach((l,i)=>{let s=series[i],a=s.a[p.j];l.classList.toggle('hover',s.i==hot);l.lastChild.textContent=p.j<0?(s.a.some(valid)?'':'—'):valid(a)?pct(a.mean[met],1):'—'});
+ let ss=hot!=null?ok.filter(s=>s.i==hot):ok,points=ss.flatMap(s=>s.a.filter(valid).map(a=>[s,a])),z=best(points,(a,b)=>b[1].mean[met]-a[1].mean[met]);$('read'+k).textContent='Линий с данными '+ok.length+' из '+series.length+(z?' · '+(p.j>=0?'В легенде '+S[p.j]+' SNP. ':'')+'Максимум на показанных кривых — '+z[0].name+', '+S[z[1].j]+' SNP, '+pct(z[1].mean[met])+ (outer?' ('+z[1].n+'/20)':''):'')
+}
+window.addEventListener('resize',()=>{redraw();if(page==3&&$('mini'))pairDraw();if(page==3&&$('gapCanvas'))gapDraw();if(page==3&&$('heat'))paintAlignment();if(page==5&&$('curv'))paintAgreement()});window.addEventListener('scroll',hide,true)
+let matrixData,minScale=0,orderBy=-1;
+function matrixPage(){
+ plots=[];$('page').innerHTML='<div class="toolbar">'+sw(['Inner','Outer'],phase,'mode')+controls()+(!outer?sel('LD',LD.slice(0,2),ld,'ld=+this.value;matrixPage()'):'')+sel('Нижняя граница цвета',['0%','50%','70%','80%','90%'],minScale,'minScale=+this.value;paintMatrix()')+'</div><section class="box"><div class="row"><h2>Карта качества</h2>'+sw(['Все размеры','Один размер','Лучший размер'],view,'matrixMode')+'</div><div class="flex toolrow">'+sel('Группа методов',grp,group,'group=+this.value;paintMatrix()')+sel('Порядок строк',['По группам','По максимуму',...M],orderBy+2,'orderBy=this.value-2;paintMatrix()')+'</div><div id="slider"></div><div id="explain"></div><div class="row toolrow"><div class="flex compact" id="scale"></div><small>Серый — нет оценки · Оранжевая рамка — максимум</small></div><div id="focus" class="meta"></div><div class="matrix" id="mx"></div><div id="under"></div></section>';
+ matrixData=allR.map(r=>allC.map(c=>allN.map(j=>cell(r,c,j))));matrixMode(view)
+}
+function matrixMode(i){view=i;$('slider').innerHTML=view==1?'<div class="flex toolrow">'+btn('−','moveN(-1)')+'<input aria-label="Размер панели" id="slide" type="range" min="0" max="21" value="'+ni+'" oninput="setN(+this.value)">'+btn('+','moveN(1)')+sel('Размер панели',S.map(n=>n+' SNP'),ni,'setN(+this.value)','sz')+'</div>':'';[...$('slider').parentNode.querySelectorAll('.switch button')].forEach((b,j)=>b.classList.toggle('active',i==j));paintMatrix()}
+function moveN(i){setN(Math.min(21,Math.max(0,ni+i)))}
+function setN(i){ni=i;$('slide').value=i;$('sz').value=i;paintMatrix()}
+function shade(x){if(x==null)return '#edf0f2';let low=[0,.5,.7,.8,.9][minScale],u=Math.max(0,Math.min(2.999999,3*(x-low)/(1-low))),i=Math.floor(u),a=[[244,246,239],[165,222,208],[38,152,143],[16,56,81]];return 'rgb('+a[i].map((v,j)=>Math.round(v+(u-i)*(a[i+1][j]-v))).join(',')+')'}
+function paintMatrix(){
+ let low=[0,.5,.7,.8,.9][minScale],valid=a=>a?.mean[met]!=null,cmp=(a,b)=>diff(b.mean[met],a.mean[met])||a.j-b.j,rows=allR.filter(r=>family(r,group)).map(r=>{let vals=matrixData[r].map(v=>view==1?v[ni]:best(v.filter(valid),cmp));return {r,vals,top:best(vals.filter(valid),cmp)}});
+ if(orderBy!=-2){let val=o=>(orderBy==-1?o.top:o.vals[orderBy])?.mean[met]??-1;rows.sort((a,b)=>val(b)-val(a))}
+ let top=best(rows.map(r=>r.top).filter(valid),cmp),msg=a=>R[a.r]+' · '+M[a.c]+' · '+S[a.j]+' SNP · '+metrics[met]+' '+pct(a.mean[met])+' · '+a.n+'/'+(phase?20:60);
+ $('explain').innerHTML=note(['Каждая ячейка содержит 22 полосы. Слева направо идут размеры '+S.join(', ')+' SNP. Наведите курсор на полосу и нажмите, чтобы открыть результат.','В ячейках — значения метрики в процентах. Меняйте размер ползунком.','В каждой ячейке сверху указан максимум метрики в процентах, под ним — размер панели. При равенстве выбран меньший размер.'][view]);
+ $('scale').innerHTML=pct(low,0)+' <i class="scale"></i> 100%';
+ $('focus').textContent=top?'Максимум · '+msg(top):'Нет значений при этих условиях. Измените фильтры.';
+ let box=$('mx'),st=box.scrollTop,sl=box.scrollLeft;
+ box.innerHTML='<table><thead><tr><th>Ранжирование ↓</th>'+shortM.map((m,i)=>'<th title="'+M[i]+'">'+btn(m,'orderBy='+i+';matrixPage()')+'</th>').join('')+'</tr></thead><tbody>'+rows.map(({r,vals})=>'<tr><td>'+R[r]+'</td>'+vals.map((a,c)=>'<td data-r="'+r+'" data-c="'+c+'" class="'+(a&&a===top?'hit':'')+'" '+(view&&valid(a)?'style="background:'+shade(a.mean[met])+';color:'+(a.mean[met]>low+(1-low)*.64?'white':'#112f3b')+'"':'')+'>'+(view?valid(a)?num(100*a.mean[met],1)+(outer&&a.n<20?'*':'')+(view==2?'<br>'+S[a.j]+' SNP':''):'—':'<canvas width="66" height="26"></canvas>')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ for(let el of box.querySelectorAll('td[data-r]')){
+ let r=+el.dataset.r,c=+el.dataset.c,vals=matrixData[r][c],ca=el.firstChild;
+ if(!view){let ctx=ca.getContext('2d');vals.forEach((a,j)=>{ctx.fillStyle=shade(a?.mean[met]);ctx.fillRect(3*j,0,3,26);if(a&&outer&&a.n<20){ctx.fillStyle='#ffffffaa';ctx.fillRect(3*j,0,3,5)}if(a&&a===top){ctx.fillStyle='#f38823';ctx.fillRect(3*j,20,3,6)}})}
+ let get=e=>view==1?vals[ni]:view==2?best(vals.filter(valid),cmp):vals[Math.min(21,Math.max(0,Math.floor((e.clientX-ca.getBoundingClientRect().left)/3)))];
+ el.onpointermove=e=>{let a=get(e);showTip(e,valid(a)?msg(a):R[r]+' · '+M[c]+'<br>Нет полной оценки при выбранных условиях')};el.onpointerleave=hide;el.onclick=e=>{let a=get(e);if(valid(a))openPoint(a)};
+ }
+ box.scrollTop=st;box.scrollLeft=sl;
+ $('under').innerHTML=details('Обозначения классификаторов',tab(['Кратко','Классификатор'],M.map((m,i)=>[shortM[i],m])))+note('Заголовок столбца сортирует строки по этому классификатору. ХВ — равновесие Харди — Вайнберга. ΔAF — абсолютная разность частот аллеля.')
+}
+let pairMode=1,pa=57,pb=14,la=1,lb=1,ia=0,ib=3,ps=10,pf=0,pm=0,curves=[],pairRows=[],pairSort=0,pairMin=1,floorPair=0;
+function resetPair(){pa=pairMode?(sp?21:52):0;pb=pairMode?(sp?12:32):3;ps=sp?9:10;pf=0;pm=0;la=lb=1;ia=0;ib=3}
+function pairModeChange(v){pairToken++;pairMode=v;if(!v)phase=1;init();resetPair();snpPage()}
+function snpPage(){if(!snpTab)return alignPage();if(snpTab===2)return gapStart();
+ plots=[];pan=dataSets[sp];$('page').innerHTML=snpSwitch()+'<section class="box"><div class="row"><h2>Какие маркеры совпадают</h2>'+sw(['Подбор по Inner · Nested','Фиксированные методы'],pairMode,'pairModeChange')+'</div>'+note(pairMode?'В одном разбиении для заданного ранжирования и LD порядок SNP общий для всех моделей. Сопоставлены первые N маркеров двух списков в каждом разбиении. Классификатор влияет на качество, но не меняет состав заданного списка.':'Для каждого классификатора берётся панель заданного размера с отбором, выбранным в этом разбиении. Ранжирование и LD могут различаться. Сравниваются только парные наблюдения.')+(pairMode?sw(['Inner','Outer'],phase,'mode'):'')+'<div id="sctrl" class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">'+['А','Б'].map((letter,i)=>'<div class="fit">'+sel(letter+' · '+(pairMode?'Ранжирование':'Классификатор'),pairMode?R:M,i?pb:pa,(i?'pb':'pa')+'=+this.value;pairCalc()',i?'pb':'pa')+(pairMode?sel('LD',LD.slice(0,2),i?lb:la,(i?'lb':'la')+'=+this.value;pairCalc()')+sel('Классификатор',M,i?ib:ia,(i?'ib':'ia')+'=+this.value;pairCalc()'):'')+'</div>').join('')+'</div><div class="fit toolrow">'+sel('Размер панели',S.map(n=>n+' SNP'),ps,'ps=+this.value;pairCalc()','ps')+sel('Метрика для сравнения качества',metrics,pm,'pm=+this.value;pairCalc()','pm')+'</div></section><div id="pairDetail"></div><section class="box"><h2>Сходство при изменении размера панели</h2>'+note('Нажмите на график для выбора размера. Каждая отметка соответствует одному из 22 размеров. Для ρ нужны минимум два общих маркера.')+'<canvas id="mini"></canvas><div class="flex compact"><b style="color:#00796b">● Индекс Жаккара</b><b style="color:#3251bb">● Доля общих SNP</b><b style="color:#db6535">● ρ Спирмена</b></div><h3 style="margin:22px 0 0">Качество классификации</h3><canvas id="quality"></canvas><div class="flex compact"><b style="color:#00796b">● Панель А</b><b style="color:#ac3773">● Панель Б</b><small id="qcap"></small></div><div id="ptab"></div></section><section class="box"><h2>Сравнение всех пар при заданном размере</h2><div class="fit toolrow">'+sel('Качество обеих панелей',['Без порога','≥ 70%','≥ 80%','≥ 90%','≥ 95%'],floorPair,'floorPair=+this.value;pairList()')+sel('Упорядочить по',['Наибольшему сходству','Наименьшему сходству','Наибольшей разнице качества','Наименьшей корреляции рангов'],pairSort,'pairSort=+this.value;pairList()')+'</div><div id="allpairs"></div></section>';
+ pairCalc()
+}
+
+function getPanel(side,x,j,f){
+ let c=pairMode?(side?ib:ia):x,id=pairMode?2*x+(side?lb:la):D.O[key(c,j)][f][0];
+ let start=pan.index[((phase?60:0)+f)*122+id]*1000;
+ return {a:Array.from(pan.ids.subarray(start,start+S[j])),id,c}
+}
+function quality(side,x,j){
+ return (pairMode?cell(x,side?ib:ia,j,side?lb:la):B.O[key(x,j)]).mean[pm]
+}
+
+function rho(a,b){
+ if(a.length<2)return null;
+ function ranks(v){let u=ar(v.length).sort((i,j)=>v[i]-v[j]),r=[];u.forEach((k,i)=>r[k]=i);return r}
+ let x=ranks(a),y=ranks(b),n=x.length;return 1-6*sum(x.map((v,i)=>(v-y[i])**2))/(n*(n*n-1))
+}
+function compare(a,b){
+ if(!a||!b)return null;
+ let pos=new Map(b.a.map((v,i)=>[v,i])),x=[],y=[];a.a.forEach((v,i)=>{if(pos.has(v)){x.push(i);y.push(pos.get(v))}});
+ let m=x.length,n=a.a.length;return {a,b,m,J:m/(2*n-m),prop:m/n,rho:rho(x,y),ok:!!(a.ev&&b.ev)}
+}
+
+function pairCalc(){
+ curves=allN.map(j=>{
+ let rows=ar(phase?20:60).map(f=>compare(getPanel(0,pa,j,f),getPanel(1,pb,j,f)));
+ let rs=rows.map(t=>t.rho).filter(t=>t!=null),a=quality(0,pa,j),b=quality(1,pb,j);
+ return {rows,n:rows.length,nq:rows.length,nr:rs.length,m:avg(rows.map(t=>t.m)),J:avg(rows.map(t=>t.J)),prop:avg(rows.map(t=>t.prop)),rho:avg(rs),a,b,d:a-b}
+ });pairRows=curves[ps].rows;let a=curves[ps];
+
+ $('pairDetail').innerHTML='<div class="tiles">'+[['Общих SNP',num(a.m,1)+' / '+S[ps],pct(a.prop)+' от панели'],['Индекс Жаккара',pct(a.J),a.n+' разбиений'],['ρ Спирмена',num(a.rho,3),a.nr+' пар с ≥ 2 общими SNP'],['Качество А − Б',pp(a.d),pct(a.a)+' и '+pct(a.b)+' · '+a.nq+' пар']].map(t=>'<div class="tile"><span class="tag">'+t[0]+'</span><b>'+t[1]+'</b><small>'+t[2]+'</small></div>').join('')+'</div>'+note('Для сходства показаны средние по разбиениям. Жаккар — число общих маркеров, делённое на размер объединения. Корреляция Спирмена сравнивает относительный порядок только общих SNP. При двух общих SNP она всегда равна +1 или −1. Это сравнение списков, а не корреляция генотипов.')+note('Качество усреднено по пяти повторам. Δ показывает разницу между А и Б в процентных пунктах.')+(a.n?'<section class="box"><div class="row"><h2>Состав в одном разбиении</h2><div class="fit">'+sel('Повтор · Outer · Inner',pairRows.map((p,f)=>foldName(f)+(p?' · общих '+p.m:' · нет пары')),pf,'pf=+this.value;pairFold()','pf')+btn('Скачать TSV','exportPair()')+'</div></div><div id="foldtable"></div></section>':'<div class="meta warning">Для этих списков нет общего разбиения. Выберите пару из таблицы ниже.</div>');
+ if(a.n)pairFold();pairDraw();$('ptab').innerHTML=details('Все размеры и число пар',tab(['SNP','Пар','Общих','Жаккар','ρ','Пар с оценкой','А','Б','А − Б'],curves.map((v,i)=>[btn(S[i],'selectSize('+i+')'),v.n,num(v.m,1),pct(v.J),num(v.rho,3),v.nq,pct(v.a),pct(v.b),pp(v.d)])));pairList()
+}
+function selectSize(j){ps=j;$('ps').value=j;pairCalc()}
+function pairDraw(){
+ let el=$('mini'),[c,w,h]=canvas(el),x=j=>44+(w-69)*j/21,y=v=>16+(h-54)*(1-v)/2;c.textAlign='right';c.fillStyle='#546975';
+ for(let v of [-1,-.5,0,.5,1]){c.strokeStyle='#d8e4e5';c.beginPath();c.moveTo(44,y(v));c.lineTo(w-25,y(v));c.stroke();c.fillText(num(v,1),36,y(v)+4)}
+ c.textAlign='center';allN.forEach(j=>{if(j%(w<650?4:w<950?2:1)==0)c.fillText(S[j],x(j),h-14)});c.fillStyle='#08867324';c.fillRect(x(ps)-6,8,12,h-39);
+ ['J','prop','rho'].forEach((k,i)=>{c.strokeStyle=c.fillStyle=palette[i==1?2:i==2?1:0];c.lineWidth=2;c.beginPath();let prev=false;curves.forEach((q,j)=>{if(q[k]==null){prev=false;return}c[prev?'lineTo':'moveTo'](x(j),y(q[k]));prev=true});c.stroke();curves.forEach((q,j)=>{if(q[k]!=null){c.beginPath();c.arc(x(j),y(q[k]),3,0,7);c.fill()}})});
+ let near=e=>Math.max(0,Math.min(21,Math.round((e.clientX-el.getBoundingClientRect().left-44)*21/(w-69))));el.onpointermove=e=>{let j=near(e),a=curves[j];showTip(e,S[j]+' SNP · '+a.n+' пар<br>Жаккар '+pct(a.J)+' · ρ '+num(a.rho,3)+'<br>Общих '+num(a.m,1)+' · А − Б '+pp(a.d))};el.onpointerleave=hide;el.onclick=e=>{hide();selectSize(near(e))};
+ let q=$('quality'),[g,W,H]=canvas(q),yy=v=>15+(H-50)*(1-v);g.fillStyle='#546975';g.textAlign='right';
+ for(let v of [0,.25,.5,.75,1]){g.strokeStyle='#d8e4e5';g.beginPath();g.moveTo(44,yy(v));g.lineTo(W-25,yy(v));g.stroke();g.fillText(pct(v,0),36,yy(v)+4)}
+ g.textAlign='center';allN.forEach(j=>{if(j%(W<650?4:W<950?2:1)==0)g.fillText(S[j],x(j),H-12)});g.fillStyle='#08867324';g.fillRect(x(ps)-6,8,12,H-39);
+ if(!curves.some(t=>t.a!=null)){g.fillStyle='#435b6a';g.fillText('Нет сопоставимых оценок',W/2,H/2-8)}
+ ;['a','b'].forEach((k,i)=>{g.strokeStyle=g.fillStyle=palette[i?3:0];g.lineWidth=2;g.beginPath();let prev=false;curves.forEach((t,j)=>{if(t[k]==null){prev=false;return}g[prev?'lineTo':'moveTo'](x(j),yy(t[k]));prev=true});g.stroke();curves.forEach((t,j)=>{if(t[k]!=null){g.beginPath();g.arc(x(j),yy(t[k]),3,0,7);g.fill()}})});
+ $('qcap').textContent=metrics[pm]+' · '+(pairMode?(phase?'Outer':'Inner'):'Nested');
+ q.onpointermove=e=>{let j=near(e),a=curves[j];showTip(e,S[j]+' SNP · '+a.nq+' пар с оценкой<br>А '+pct(a.a)+' · Б '+pct(a.b)+'<br>А − Б '+pp(a.d))};q.onpointerleave=hide;q.onclick=el.onclick
+}
+function pairFold(){
+ let z=pairRows[pf];if(!z){$('foldtable').innerHTML=note('Нет двух списков для этого разбиения.');return}
+ let a=new Map(z.a.a.map((v,i)=>[v,i+1])),b=new Map(z.b.a.map((v,i)=>[v,i+1])),rows=[...new Set([...a.keys(),...b.keys()])].map(v=>[pan.cat(v),pan.rid[v],a.get(v)||'—',b.get(v)||'—',a.has(v)&&b.has(v)?a.get(v)-b.get(v):'—',a.has(v)&&b.has(v)?'Общий':a.has(v)?'Только А':'Только Б']);
+ z.tsv=[['Хромосома:позиция:REF:ALT','Индекс SNP','Ранг А','Ранг Б','А − Б','Набор'],...rows];
+ $('foldtable').innerHTML='<div class="meta">А · '+lab(z.a.id>>1,z.a.id%2)+' · '+M[z.a.c]+'<br>Б · '+lab(z.b.id>>1,z.b.id%2)+' · '+M[z.b.c]+'</div>'+note('Общих '+z.m+' из '+S[ps]+' · Жаккар '+pct(z.J)+' · ρ '+num(z.rho,3))+details('Показать позиции и ранги SNP',tab(z.tsv[0],rows))
+}
+function exportPair(){if(!pairRows[pf])return;let a=document.createElement('a'),z=pairRows[pf];a.href=URL.createObjectURL(new Blob(['\ufeff'+z.tsv.map((t,i)=>[...t,...(i?[lab(z.a.id>>1,z.a.id%2),M[z.a.c],lab(z.b.id>>1,z.b.id%2),M[z.b.c],splitName(pf)]:['Ранжирование и LD А','Модель А','Ранжирование и LD Б','Модель Б','Повтор и часть'])].join('\t')).join('\n')],{type:'text/tab-separated-values;charset=utf-8'}));a.download='SNP_'+(sp?'beluga':'polar_bear')+'_'+S[ps]+'_'+splitName(pf)+'.tsv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function setPair(i,j){pa=i;pb=j;$('pa').value=i;$('pb').value=j;pairCalc();scrollTo(0,0)}
+
+const splitName=f=>D.folds[(phase?60:0)+f],foldName=f=>splitName(f).match(/\d+/g).slice(0,phase?2:3).map(Number).join(' · ');
+let pairToken=0,persistPairs;
+async function pairList(){
+ const token=++pairToken,ids=pairMode?allR:allC,labels=pairMode?R:M,n=S[ps],count=phase?20:60;
+ let cacheKey=[sp,phase,pairMode,ps,la,lb].join('/'),same=!pairMode||la==lb;
+ let data=persistPairs?.key===cacheKey?persistPairs.data:null;
+ if(!data){
+  data=[];let pre=side=>ids.map(x=>ar(count).map(f=>{let id=pairMode?2*x+(side?lb:la):D.O[key(x,ps)][f][0],u=pan.index[((phase?60:0)+f)*122+id]*1000;return pan.ids.subarray(u,u+n)}));
+  let A=pre(0),C=same?A:pre(1),pos=new Uint16Array(D.count),rankB=new Uint16Array(n+1),ind=new Uint16Array(n);
+  let stamp=performance.now();
+  for(let i of ids){
+   let acc=ids.map(j=>({i,j,m:0,J:0,rho:0,nr:0}));
+   for(let f=0;f<count;f++){
+    let first=A[i][f];for(let q=0;q<n;q++)pos[first[q]]=q+1;
+    for(let j of ids){
+     if(same&&i>j)continue;
+     let other=C[j][f],m=0;
+     for(let q=0;q<n;q++){let t=pos[other[q]];if(t){ind[m++]=t;rankB[t]=m}}
+     let row=acc[j];row.m+=m;row.J+=m/(2*n-m);
+     if(m>1){let d=0,u=0;for(let q=1;q<=n;q++)if(rankB[q])d+=(++u-rankB[q])**2;row.rho+=1-6*d/(m*(m*m-1));row.nr++}
+     for(let q=0;q<m;q++)rankB[ind[q]]=0
+    }
+    for(let q=0;q<n;q++)pos[first[q]]=0
+   }
+   for(let t of acc){if(same&&i>t.j)continue;t.J/=count;t.m/=count;t.rho=t.nr?t.rho/t.nr:null;data.push(t);if(same&&i!=t.j)data.push({...t,i:t.j,j:i})}
+   if(performance.now()-stamp>45){$('allpairs').textContent='Сравнение списков SNP · '+(i+1)+' из '+ids.length;await new Promise(r=>setTimeout(r,1));if(token!=pairToken||page!=3)return;stamp=performance.now()}
+  }
+  persistPairs={key:cacheKey,data}
+ }
+ let rows=[];
+ for(let t of data){
+  let {i,j}=t;if((!pairMode||la==lb&&ia==ib)&&i>=j)continue;
+  let a=quality(0,i,ps),b=quality(1,j,ps);
+  if(Math.min(a,b)<[0,.7,.8,.9,.95][floorPair]||pairSort==3&&t.rho==null)continue;
+  rows.push({...t,a,b,d:a-b})
+ }
+ rows.sort((x,y)=>[y.J-x.J,x.J-y.J,Math.abs(y.d)-Math.abs(x.d),x.rho-y.rho][pairSort]);
+ $('allpairs').innerHTML=note(n+' SNP · '+rows.length+' пар · '+count+' разбиений. Нажмите «Сравнить», чтобы открыть позиции и графики. Для разных моделей или фильтров порядок А и Б важен.')+tab(['','А','Б','Общих','Жаккар','ρ','Пар для ρ','Оценка А','Оценка Б','А − Б'],rows.map(t=>[btn('Сравнить','setPair('+t.i+','+t.j+')'),labels[t.i],labels[t.j],num(t.m,1),pct(t.J),num(t.rho,3),t.nr,pct(t.a),pct(t.b),pp(t.d)]))
+}
+async function loadSNP(){
+ let speciesID=sp;
+ if(!dataSets[sp]){
+  $('page').innerHTML='<div class="box">Читаю координаты и ранги маркеров…</div>';
+  let [cat,p]=await Promise.all([unpack('l'+sp),unpack('p'+sp)]);
+  if(sp!=speciesID||page!=3)return;
+  let n=D.count,rid=new Int32Array(cat.buffer,0,n),pos=new Int32Array(cat.buffer,n*4,n),chr=new Uint16Array(cat.buffer,n*8,n),al=cat.subarray(n*10);
+  for(let i=1;i<n;i++){rid[i]+=rid[i-1];pos[i]+=pos[i-1]}
+  let index=new Uint16Array(p.buffer,0,9760),v=p.subarray(19520),m=v.length/3,ids=new Uint32Array(m);
+  for(let i=0;i<m;i++)ids[i]=v[i]+(v[i+m]<<8)+(v[i+2*m]<<16);
+  let dict=db[sp];dataSets[sp]={index,ids,rid,cat:i=>[dict.ct[chr[i]],pos[i],dict.at[al[i]]].join(':')}
+ }
+ snpPage()
+}
+function nested(){
+ let keys=['BEST','P80','P90','P95','P99'],rows=keys.map((k,i)=>{
+  let a=B.O[k],ok=a?.n==20;
+  return [btn(targetName(k),'strategy(Object.keys(D.O)['+i+'])'),(a?.n||0)+'/20',a?rangeS(a):'—',ok?pct(a.mean[0]):'—',ok?pct(a.mean[1]):'—',ok?pct(a.mean[K+3]):'—']
+ });
+ $('explore').innerHTML='<section class="box"><h2>Правила выбора по трём разбиениям Inner</h2>'+note('Для каждой части Outer заново выбирали параметры по объединённым прогнозам трёх разбиений Inner. Полный подбор максимизирует BA. Пороговые правила ищут наименьшее число SNP при заданных минимумах BA и полноты худшей группы. В таблице показано качество на Outer. Нажмите на правило для просмотра всех решений.')+tab(['Правило · BA / полнота','Части','Размер','BA Outer','Мин. полнота','Макро-F1'],rows)+'<div class="meta warning">В '+(sp?'двух случаях у белухи':'22 случаях у медведя')+' ни одна панель не достигла обоих порогов на Inner. Для неполных серий среднее не рассчитано. Все комбинации основной сетки проверены.</div></section>'+strategies()+'<div class="toolbar">'+sel('Метрика',metrics,met,'met=+this.value;plot(2)')+'<label><input type="checkbox" '+(showCI?'checked':'')+' onchange="showCI=this.checked;redraw()"> 95% ДИ по повторам</label></div><div id="allplot"></div>'+note('Интервалы показывают чувствительность к разбиению той же выборки. Среднее ± 2,776 × стандартное отклонение / √5.')
+ plot(2)
+}
+function agreementTable(){
+ const ranks=x=>{let idx=ar(x.length).sort((a,b)=>x[a]-x[b]),r=[];for(let i=0;i<idx.length;){let j=i+1;while(j<idx.length&&Math.abs(x[idx[i]]-x[idx[j]])<1e-12)j++;for(let k=i;k<j;k++)r[idx[k]]=(i+j-1)/2-(x.length-1)/2;i=j}return r}
+ let rows=allN.map(j=>{
+  let xs=allR.slice(1).flatMap(r=>allC.map(c=>[cell(r,c,j,ld,0),cell(r,c,j,ld,1)]));
+  let v=(a,h)=>a[h].mean[met],x=ranks(xs.map(a=>v(a,0))),y=ranks(xs.map(a=>v(a,1))),d=Math.sqrt(dot(x,x)*dot(y,y));
+  let a=best(xs,(a,b)=>diff(v(b,0),v(a,0))||order(a[0],b[0])),b=best(xs,(a,b)=>diff(v(b,1),v(a,1))||order(a[1],b[1]));
+  return [btn(S[j]+' SNP','compareDetail('+[a[0].r,a[0].c,j]+')'),num(d?dot(x,y)/d:null,3),pp(avg(xs.map(q=>v(q,1)-v(q,0)))),R[a[0].r],shortM[a[0].c],pct(v(a,0)),pct(v(a,1)),pp(v(a,1)-v(a,0)),pct(v(b,1)),pp(v(b,1)-v(a,1))]
+ });
+ $('aTable').innerHTML='<section class="box"><h2>Лидеры Inner по размерам</h2>'+note('Для каждого размера сравниваются 900 сочетаний без случайного контроля. Коэффициент Спирмена ρ показывает сходство порядка по качеству. Средний сдвиг — Outer минус Inner по всем сочетаниям. При равных оценках используются средние ранги. Нажмите на размер, чтобы сравнить матрицы ошибок лидера Inner.')+tab(['Размер','ρ','Средний сдвиг','Лидер Inner · ранжирование','Модель','Inner','Тот же на Outer','Сдвиг','Макс. Outer','Отставание'],rows)+note('Отставание измеряется от максимума Outer в процентных пунктах. Таблица описывает согласованность методов. Выбор по сводному Inner использует данные всех животных, поэтому оценку процедуры подбора смотрите в разделе «Outer → Проверка подбора».')+'</section>'
+}
+function compareDetail(r,c,j){modal('Сравнение Inner и Outer · '+S[j]+' SNP',[0,1].map(h=>'<h2>'+(h?'Outer':'Inner')+'</h2>'+detail(cell(r,c,j,ld,h))).join(''))}
+async function unpack(id){
+ let s=atob($(id).textContent),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+ let res=new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip')));
+ return id.startsWith('cv')?res.json():new Uint8Array(await res.arrayBuffer())
+}
+function links(a){
+ if(a.k)return '';
+ let arg=[a.r,a.c,a.j,a.l,a.h].join(',');
+ return '<div class="flex toolrow">'+btn('На графики','focusGrid('+arg+')')+btn('Сравнить состав SNP','focusSnp('+arg+')')+'</div>'
+}
+function focusGrid(r,c,j,l,h){
+ $('modal').close();rank=r;model=c;ld=l;ni=j;go(h);$('explore').scrollIntoView()
+}
+function focusSnp(r,c,j,l,h){
+ $('modal').close();snpTab=1;am.r=r;am.j=j;am.view=1;ld=l;pairMode=1;pa=r;ia=c;la=l;ps=j;phase=h;pm=met;pf=0;go(3)
+}
+function exportGrid(){
+ let rows=[['Вид','Разбиение','Ранжирование','Фильтр LD','Классификатор','SNP','Проверок',...metrics.flatMap(n=>[n,n+' · стандартное отклонение'])].join('\t')];
+ for(let a of grid(phase)){
+  rows.push([species[sp],phase?'Outer':'Inner',R[a.r],LD[a.l],M[a.c],S[a.j],a.n,...a.mean.flatMap((v,i)=>[num(v,9),num(a.err[i],9)])].join('\t'))
+ }
+ let t=document.createElement('a');t.href=URL.createObjectURL(new Blob(['\ufeff',rows.join('\n')],{type:'text/tab-separated-values;charset=utf-8'}));t.download='R351_'+(sp?'beluga':'polar_bear')+'_'+(phase?'outer':'inner')+'.tsv';t.click();setTimeout(()=>URL.revokeObjectURL(t.href),3000)
+}
+function audit(){
+ let lines=[['Белый медведь · Inner',2289568,201,125520,311],['Белый медведь · Outer',6756,190785,607659,0],['Белуха · Inner',2123355,2565,289680,0],['Белуха · Outer',6650,179460,619090,0]];
+ return details('Полнота расчётов и выгрузка таблицы',note('61 способ ранжирования, включая случайный контроль, × 15 классификаторов × 22 размера × 2 режима LD. На каждом уровне проверены все 40 260 сочетаний. В таблице каждая оценка относится к одному сочетанию и одному разбиению. Повторные попытки учтены только по успешному результату.')+tab(['Сетка','Из R3.4','Та же панель','Новые','После повтора','Всего'],lines.map(([s,...ns])=>[s,...ns.map(fmt),fmt(sum(ns))]))+note('Средние и стандартные отклонения проверены по матрицам ошибок. В TSV включены оба режима LD. Метрики приведены в долях от 0 до 1.')+'<div class="toolrow">'+btn('Скачать 40 260 строк · '+species[sp]+' · '+(phase?'Outer':'Inner')+' · TSV','exportGrid()')+'</div>')
+}
+
+async function start(){
+ try{db=await Promise.all([0,1].map(async i=>{let [d,a,b]=await Promise.all([unpack('cv'+i),unpack('m'+i+0),unpack('m'+i+1)]);d.raw=[a,b];return d}));render();loaded=true}
+ catch(e){$('page').textContent='Скачайте файл и откройте его в актуальном Firefox, Chrome или Edge с поддержкой распаковки gzip.';console.error(e)}
+}
+let snpTab=0,hm=null;
+const am={view:0,r:57,f:0,j:21,g:0,ctl:false,span:120,left:0,sort:0,selected:null,ink:0,compact:false};
+const snpSwitch=()=>'<div class="snpnav">'+sw(['Выравнивание SNP','Сравнение двух панелей','Жаккар и разница BA'],snpTab,'snpView')+'<small>'+['Один столбец выравнивания соответствует одному и тому же SNP во всех строках.','Сопоставление двух панелей по размеру, составу и качеству.','Сравнение 60 методов при одном классификаторе и размере панели.'][snpTab]+'</small></div>';
+function snpView(i){snpTab=i;pairToken++;if(i===1&&!pairMode){phase=1;init()}hm=null;snpPage()}
+function statStrip(a){return '<div class="amstat">'+a.map(([v,t])=>'<div><b>'+v+'</b><small>'+t+'</small></div>').join('')+'</div>'}
+function stepSelect(name,items,v,fn,id){
+ return '<div class="grow"><small>'+name+'</small><div class="chctrl">'+btn('‹',fn+'('+(v+items.length-1)%items.length+')')+sel('',items,v,fn+'(+this.value)',id)+btn('›',fn+'('+(v+1)%items.length+')')+'</div></div>'
+}
+function amFold(i){am.f=i;alignPage()}
+function amRank(i){am.r=i;alignPage()}
+function amView(i){am.view=i;alignPage()}
+function alignPage(){
+ pan=dataSets[sp];hide();plots=[];
+ let single=am.view==1,pooled=am.view==2,nf=phase?20:60;
+ am.f%=nf;
+ let labels=ar(nf).map(i=>'Повтор '+foldName(i).split(' · ').join(' · ').replace(' · ',' · Outer ').replace(/ · (\d+)$/,' · Inner $1'));
+ let controls=sw(['Inner','Outer'],phase,'mode')+sel('Размер каждого списка',S.map(n=>n+' SNP'),am.j,'am.j=+this.value;alignPage()','amSize')+sel('Фильтр LD',LD.slice(0,2),ld,'ld=+this.value;alignPage()','amLd')+
+ (single?stepSelect('Ранжирование',R,am.r,'amRank','amRank'):(pooled?'':stepSelect('Разбиение',labels,am.f,'amFold','amFold'))+sel('Методы',grp,am.g,'am.g=+this.value;alignPage()','amGroup')+(am.g?'':'<label class="compact"><input type="checkbox" '+(am.ctl?'checked':'')+' onchange="am.ctl=this.checked;alignPage()"> Случайный контроль</label>'));
+ $('page').innerHTML=snpSwitch()+'<section class="box"><div class="row alignTitle"><h2>Что сравниваем</h2>'+sw(['Методы в одном разбиении','Разбиения одного метода','Методы по всем разбиениям'],am.view,'amView')+'</div><div class="band">'+controls+'</div><div id="mapBody"></div></section>';
+ let rows=(single?ar(nf):allR.filter(i=>family(i,am.g)&&(i||am.ctl))).map(i=>({i,name:single?labels[i]:R[i],vals:new Map()}));
+ let hits=new Uint16Array(D.count),tot=new Uint32Array(D.count),cols=[],per=pooled?nf:1,len=S[am.j],m=rows.length*per;
+ for(let row of rows){
+  for(let f=0;f<per;f++){
+   let off=pan.index[((phase?60:0)+(pooled?f:single?row.i:am.f))*122+2*(single?am.r:row.i)+ld]*1000;
+   for(let q=1;q<=len;q++){
+    let id=pan.ids[off+q-1];if(!hits[id]++)cols.push(id);tot[id]+=q;
+    row.vals.set(id,pooled?(row.vals.get(id)||0)+1:q)
+   }
+  }
+ }
+ cols.sort((a,b)=>hits[b]-hits[a]||tot[a]-tot[b]||a-b);
+ am.left=0;am.selected=null;
+ hm={rows,cols,hits,tot,m,per,len,single,pooled};if(!single)clusterPanels();
+ let counts=cols.map(id=>hits[id]);
+ $('mapBody').innerHTML=statStrip([[fmt(cols.length),'разных SNP в '+fmt(m)+' списках'],[fmt(counts.filter(v=>v==m).length),'во всех списках'],[fmt(counts.filter(v=>v>=.8*m).length),'минимум в 80% списков'],[fmt(counts.filter(v=>v==1).length),'только в одном списке']])+
+ '<div class="row"><h3>От общих маркеров к редким</h3><span class="sm">Каждый список содержит '+fmt(len)+' SNP · всего '+fmt(m)+' списков</span></div>'+
+ '<canvas class="vis overview" id="overview"></canvas><div class="row sm"><span>Чаще · '+hits[cols[0]]+' из '+m+'</span><span>Нажмите на обзор для перехода</span><span>Реже · '+hits[cols.at(-1)]+' из '+m+'</span></div>'+
+ '<div class="amrow navmini">'+btn('‹','panMap(-am.span)')+'<input type="range" min="0" max="'+Math.max(0,cols.length-am.span)+'" value="0" id="amRange" aria-label="Начало окна" oninput="panMap(0,+this.value)">'+btn('›','panMap(am.span)')+'<b id="slice" class="compact"></b>'+sel('Столбцов',[24,60,120,250,500,1000],[24,60,120,250,500,1000].indexOf(am.span),'am.span=+this.selectedOptions[0].text;panMap(0,am.left)','amSpan')+'</div>'+
+ '<div class="amrow">'+(pooled?'<b class="compact">Частота в разбиениях</b>':sel('Цвет',['Ранг SNP','Наличие SNP'],am.ink,'am.ink=+this.value;paintAlignment()','amInk'))+'<span class="sm" id="ak"></span><label class="compact"><input type="checkbox" id="amCompact" '+(am.compact?'checked':'')+' onchange="am.compact=this.checked;paintAlignment()"> Все строки на экране</label><span class="push"></span><input id="seek" type="search" placeholder="Хромосома:позиция" aria-label="Координата SNP" onkeydown="if(event.key===\'Enter\')findSNP()">'+btn('Найти','findSNP()')+btn('Вся карта · TSV','exportAlignment()')+'</div>'+
+ treeControls()+'<div id="pin" class="amread"></div><div class="heatwrap" style="margin-top:8px"><canvas class="vis" id="guide"></canvas><canvas id="heat" class="vis"></canvas></div>'+
+ note('По горизонтали SNP отсортированы по числу попаданий в списки, при равенстве — по лучшему среднему рангу среди попаданий. Номера столбцов обозначают порядок на карте. Нажмите на ячейку, чтобы закрепить маркер и открыть его данные.')+
+ treeDetails()+details('Как читать выравнивание',note((pooled?'Каждая строка объединяет '+nf+' разбиений одного метода. Цвет показывает, в какой доле разбиений маркер попал в первые '+len+' SNP. Порядок столбцов определяется по всем парам «метод × разбиение».':single?'Одна строка соответствует одному разбиению. Вертикальная полоса показывает SNP, который метод часто выбирает при изменении обучающей выборки.':'Одна строка соответствует одному методу. В пределах выбранного разбиения все методы использовали одни и те же обучающие данные.')+' Светло-серые ячейки означают отсутствие в выбранной панели. Маркеры сопоставлены по идентификатору локуса внутри вида. Геномное расстояние между маркерами здесь не отображается. Для ранжирования и режима LD список одинаков у всех классификаторов. Доля попаданий описывает эти списки, разбиения и методы могут быть зависимы.'));
+ $('overview').onclick=e=>{let b=e.target.getBoundingClientRect();panMap(0,Math.round((e.clientX-b.left)/b.width*cols.length-am.span/2))};
+ $('heat').onpointermove=e=>mapPoint(e,false);$('heat').onpointerleave=hide;$('heat').onclick=e=>mapPoint(e,true);
+ treeSummary();pinText();paintAlignment()
+}
+function panMap(delta,pos=am.left){am.left=Math.max(0,Math.min(hm.cols.length-am.span,pos+delta));paintAlignment()}
+function pinText(msg){
+ let id=am.selected;
+ $('pin').innerHTML=msg||((id==null)?'Наведите на ячейку для подробностей или нажмите на неё, чтобы закрепить SNP.':'<div class="readsel"><span><b>'+pan.cat(id)+'</b> · '+hm.hits[id]+' из '+hm.m+' списков · средний ранг '+num(hm.tot[id]/hm.hits[id],1)+'</span><span>'+btn('По строкам','snpInfo()')+' '+btn('Снять выбор','am.selected=null;pinText();paintAlignment()')+'</span></div>')
+}
+function findSNP(){
+ let s=$('seek').value.trim().toLowerCase();if(!s)return;
+ let i=hm.cols.findIndex(v=>pan.cat(v).toLowerCase().includes(s));
+ if(i<0){pinText('Такой SNP в выбранных списках не найден. Проверьте размер панели и фильтры.');return}
+ am.selected=hm.cols[i];pinText();panMap(0,i-Math.floor(am.span/2))
+}
+function snpInfo(){
+ let id=am.selected;
+ modal(pan.cat(id),tab([hm.single?'Разбиение':'Метод',hm.pooled?'Число разбиений':'Ранг',hm.pooled?'Частота':'Попадание'],hm.rows.map(r=>[r.name,r.vals.get(id)||(hm.pooled?0:'—'),hm.pooled?pct((r.vals.get(id)||0)/hm.per):r.vals.has(id)?'Да':'Нет'])))
+}
+function exportAlignment(){
+ let {rows,cols,hits,tot,m,pooled,per,single,len}=hm;
+ let lines=[['Локус','Индекс SNP','В списках','Всего списков','Средний ранг',...rows.map(r=>r.name+(single?' · '+R[am.r]:'')+(pooled?' · попаданий из '+per:' · ранг'))].join('\t')];
+ for(let id of cols)lines.push([pan.cat(id),pan.rid[id],hits[id],m,num(tot[id]/hits[id],5),...rows.map(r=>r.vals.get(id)||(pooled?0:''))].join('\t'));
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',lines.join('\n')],{type:'text/tab-separated-values;charset=utf-8'}));a.download=['SNP',sp?'beluga':'polar_bear',phase?'outer':'inner',single?'method'+am.r:pooled?'all':splitName(am.f),ld?'LD05':'noLD',len].join('_')+'.tsv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function mapPoint(e,lock){
+ let {rows,cols,start,width,cw,rh,hits,pooled,per,m}=hm,b=e.target.getBoundingClientRect(),r=rows[Math.floor((e.clientY-b.top)/rh)],x=e.clientX-b.left;
+ if(!r)return hide();if(x<start&&hm.tw)return treeHover(e,x,e.clientY-b.top,Math.floor((e.clientY-b.top)/rh),lock);if(x<start)return showTip(e,r.name);
+ let id=cols[am.left+Math.floor((x-start)/cw)];if(id==null)return hide();
+ let v=r.vals.get(id);
+ if(lock){hide();am.selected=id;pinText();paintAlignment();return}
+ showTip(e,'<b>'+pan.cat(id)+'</b><br>'+r.name+'<br>'+(pooled?'Выбран в '+(v||0)+' из '+per+' разбиений':v?'Ранг '+v+' из '+hm.len:'В список не вошёл')+'<br>Всего '+hits[id]+' из '+m+' списков')
+}
+function paintAlignment(){
+ if(!hm||!$('heat'))return;
+ if(hm.tree&&!am.selected&&$('pin').textContent.startsWith('Наведите'))$('pin').textContent=treeUI.enabled?'Чем правее соединяются ветви, тем больше общих SNP. Нажмите на узел для выделения группы, на метод для сравнения пар, на ячейку для выбора SNP.':'Наведите на ячейку для подробностей или нажмите на неё, чтобы закрепить SNP.';
+ let {rows,cols,hits,per,pooled,len,m}=hm,n=cols.length,L=am.left,vis=Math.min(n,am.span),end=L+vis;
+ $('amRange').max=Math.max(n-am.span,0);$('amRange').value=L;$('slice').textContent=fmt(L+1)+'–'+fmt(end)+' из '+fmt(n);
+ $('ak').innerHTML=(!pooled&&am.ink?'<b class="green">■ Есть</b>':(pooled?'Редко':fmt(len))+' <i class="rankkey"></i> '+(pooled?'Часто':'Ранг 1'))+'　<span style="background:#edf1f3;padding:3px 6px">Нет в списке</span>';
+ let [o,ow,oh]=canvas($('overview'));o.fillStyle='#e7efef';o.fillRect(0,3,ow,oh-6);
+ o.fillStyle='#299c91';for(let j=0;j<ow;j++){let v=hits[cols[Math.floor(n*j/ow)]];o.fillRect(j,oh-3,1,-Math.max(2,(oh-6)*v/hits[cols[0]]))}
+ o.strokeStyle='#d56625';o.lineWidth=2;o.strokeRect(Math.min(ow-4,L*ow/n+1),2,Math.max(3,vis*ow/n-2),oh-4);
+ let on=!!hm.tree&&treeUI.enabled;
+ let el=$('heat');el.parentNode.classList.toggle('hasTree',on);
+ let rh=am.compact?Math.max(4,Math.min(21,Math.floor((innerHeight*.65-38)/rows.length))):el.clientWidth<600?23:21;el.style.height=rh*rows.length+'px';
+ let [c,w,h]=canvas(el),[g,gw,gh]=canvas($('guide')),tw=on?Math.round(Math.min(275,Math.max(145,w*.19))):0,labelWidth=on?Math.round(Math.min(490,Math.max(230,w*.265))):Math.min(315,Math.round(w*(w<650?.39:.28))),start=tw+labelWidth,cw=(w-start)/vis;Object.assign(hm,{start,cw,rh,tw});
+ g.fillStyle='#f0f5f5';g.fillRect(0,0,w,gh);g.fillStyle='#334f57';g.fillText(hm.single?'Разбиение':on?'Жаккар, %   /   Метод ранжирования':'Ранжирование',tw+8,20);
+ if(on)drawTree(c,g,tw,rh,h);
+ let step=Math.max(1,Math.ceil(54/cw));for(let j=0;j<vis;j+=step){let x=start+j*cw;if(x+g.measureText(fmt(L+j+1)).width+2<gw)g.fillText(fmt(L+j+1),x+1,19);g.fillRect(x,25,1,7)}
+ let colors=ar(256).map(i=>{let u=i/255*3,j=Math.min(2,Math.floor(u)),cols=[[199,233,221],[66,179,165],[8,118,119],[18,53,83]];return 'rgb('+cols[j].map((x,k)=>Math.round(x+(cols[j+1][k]-x)*(u-j))).join(',')+')'});
+ rows.forEach((r,i)=>{
+  let y=i*rh,id=on?hm.tree.order[i]:i,mark=on?hm.tree.marks[id]:null,focus=hm.tree?.focus?.ids.includes(id);
+  c.fillStyle=focus?'#ffebc5':mark?mark.color+'12':i%2?'#f4f7f8':'#fff';c.fillRect(tw,y,labelWidth,rh);
+  if(mark){c.fillStyle=mark.color;c.fillRect(tw,y,4,rh)}
+  c.fillStyle=focus?'#85470a':mark?mark.color:'#264652';
+  let name=r.name;if(rh<15){c.font='11px Arial';if(i%Math.ceil(14/rh))name='';else name=(i+1)+' · '+name}if(c.measureText(name).width>labelWidth-18){while(c.measureText(name+'…').width>labelWidth-18&&name.length)name=name.slice(0,-1);name+='…'}c.fillText(name,tw+9,y+rh*.67);
+  c.fillStyle='#edf1f3';c.fillRect(start,y,w-start,rh-1);
+  for(let j=0;j<vis;j++){
+   let id=cols[L+j],v=r.vals.get(id);if(!v)continue;
+   let t=pooled?v/per:am.ink?.72:1-(v-1)/Math.max(1,len-1);
+   c.fillStyle=colors[Math.round(255*t)];let x=start+j*cw;c.fillRect(x,y,cw-(cw>4?1:0),rh-1);
+   if(cw>29&&rh>=15){c.textAlign='center';c.fillStyle=t>.47?'white':'#153846';c.fillText(v,x+cw/2,y+rh*.67);c.textAlign='left'}
+  }
+  if(focus){c.lineWidth=1.5;c.strokeStyle='#e07a2a';c.strokeRect(tw+1,y+1,w-tw-2,rh-2)}
+ });
+ let pin=cols.indexOf(am.selected);if(pin>=L&&pin<end){c.lineWidth=2;c.strokeStyle='#f48c37';c.strokeRect(start+(pin-L)*cw+1,0,Math.max(2,cw-2),h)}
+}
+function outerView(i){go(i?4:1)}
+function whyNested(){
+ let a=B.O.BEST,x=a.q[0];
+ return '<section class="box"><div class="row"><h2>Как сработает подбор на новых особях?</h2><span class="lozenge">Вложенная проверка · Nested</span></div>'+note('Если посмотреть все оценки Outer и взять максимум, на выбор повлияют ответы проверочной выборки. Здесь мы заранее задаём правило выбора и в каждом разбиении применяем его только к обучающим данным. Пример для полного подбора в первом разбиении первого повтора.')+
+ '<div class="notesplit"><div><b>1 · Подбираем на Inner</b><p>Объединяем прогнозы трёх внутренних частей. Выбираем наибольшую BA, при равенстве — лучшую минимальную полноту, затем меньшую панель.</p></div><div><b>2 · Фиксируем решение</b><p>'+x[2]+' SNP · '+lab(x[0]>>1,x[0]%2)+' · '+M[x[1]]+'. BA на Inner составила '+pct(x[4])+'.</p></div><div><b>3 · Проверяем на Outer</b><p>На '+sum(x[3])+' отложенных особях BA составила '+pct(cmStats(x[3])[0])+'. В следующем разбиении подбор начинается заново.</p></div></div>'+
+ note('За 20 разбиений размер менялся в пределах '+rangeS(a)+'. После объединения четырёх частей каждого повтора средняя BA за пять повторов составила <b>'+pct(a.mean[0])+'</b>. Это оценка правила полного подбора. Поиск конкретного сочетания доступен во вкладке «Все сочетания».')+'</section>'
+}
+let ac={r:57,c:0,j:10,leader:true},agdata;
+const inkA='#00796b',inkB='#cd5c29',marker=(c,t)=>'<span><i class="chipdot" style="background:'+c+'"></i>'+t+'</span>';
+function agrRank(i){ac.r=i;ac.leader=false;agreement()}
+function agrClass(i){ac.c=i;ac.leader=false;agreement()}
+function agrSize(i){ac.j=i;agreement()}
+function agrToggle(i){ac.leader=!!i;agreement()}
+function agreement(){
+ hide();
+ let pairs=allR.slice(1).flatMap(r=>allC.map(c=>({r,c,a:cell(r,c,ac.j,ld,0).mean[met],b:cell(r,c,ac.j,ld,1).mean[met]})));
+ let leader=best(pairs,(a,b)=>diff(b.a,a.a)||order(cell(a.r,a.c,ac.j,ld,0),cell(b.r,b.c,ac.j,ld,0)));
+ if(ac.leader){ac.r=leader.r;ac.c=leader.c}
+ let selp=pairs.find(a=>a.r===ac.r&&a.c===ac.c);
+ let curve=allN.map(j=>({a:cell(ac.r,ac.c,j,ld,0).mean[met],b:cell(ac.r,ac.c,j,ld,1).mean[met]}));
+ agdata={pairs,selp,curve};
+ $('page').innerHTML='<section class="box" id="abox"><div class="band">'+sel('Метрика',metrics,met,'met=+this.value;agreement()','agmet')+sel('Фильтр LD',LD.slice(0,2),ld,'ld=+this.value;agreement()','agld')+stepSelect('Размер для сравнения',S.map(v=>v+' SNP'),ac.j,'agrSize','agSize')+sw(['Своя пара','Лидер Inner'],+ac.leader,'agrToggle')+'</div><div class="band">'+stepSelect('Ранжирование',R.slice(1),ac.r-1,'agrRankFromZero','agRank')+stepSelect('Классификатор',M,ac.c,'agrClass','agClass')+'</div>'+
+ statStrip([[fmt(S[ac.j])+' SNP','размер панели'],[pct(selp.a),'Inner · 60 разбиений'],[pct(selp.b),'Outer · 20 разбиений'],[pp(selp.b-selp.a),'Outer минус Inner']])+
+ '<div class="readsel"><small>'+(ac.leader?'Лидер выбран по Inner для '+S[ac.j]+' SNP. На всей кривой используются его настройки.':'На всей кривой используются выбранные метод, классификатор и LD.')+'</small>'+btn('Матрицы ошибок','compareDetail(ac.r,ac.c,ac.j)')+'</div></section>'+
+ '<div class="duo"><section class="box"><h2>Как меняется качество с размером панели</h2><div class="key">'+marker(inkA,'Inner')+marker(inkB,'Outer')+'<span>Внизу — разница в п. п.</span></div><canvas class="vis" id="curv"></canvas><div class="amread" id="curRead"></div>'+note('Нажмите на размер, чтобы обновить диаграмму для всех методов. По горизонтали показаны 22 проверенных размера с равными промежутками.')+'</section>'+
+ '<section class="box"><h2>Все 900 сочетаний · '+S[ac.j]+' SNP</h2><div class="key">'+marker('#6995a8','Ранжирование × классификатор')+marker('#cc5b24','Выбор')+'</div><canvas class="vis" id="scatter"></canvas><div class="amread" id="scRead"></div>'+note('Выше диагонали качество выше на Outer, ниже — на Inner. Щёлкните по точке, чтобы открыть кривые этой пары. При точном совпадении точек нужный метод можно выбрать в списке.')+'</section></div>'+
+ '<div class="meta">Сопоставлены одинаковые настройки. Состав SNP для каждого разбиения определяется заново. Разница может зависеть от размера обучающей выборки и состава групп. Для оценки процедуры выбора откройте «Outer → Проверка подбора».</div><div id="aTable"></div>';
+ paintAgreement();agreementTable()
+}
+function agrRankFromZero(i){agrRank(i+1)}
+function paintAgreement(){
+ let {pairs,selp,curve}=agdata;
+ let [c,w,h]=canvas($('curv')),l=44,right=w-17,b=h-122,t=14,x=j=>l+(right-l)*j/21;
+ let lo=Math.max(0,Math.min(.8,Math.floor(Math.min(...curve.flatMap(z=>[z.a,z.b]))*10)/10)),y=v=>b-(v-lo)/(1-lo)*(b-t);
+ function line(g,x,y,u,v,col,size=1){g.strokeStyle=col;g.lineWidth=size;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}
+ function circle(g,x,y,r,col,bg){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=col;g.fill();if(bg){g.strokeStyle=bg;g.lineWidth=1.5;g.stroke()}}
+ let mid=b+55,dm=Math.max(.02,Math.ceil(Math.max(...curve.map(z=>Math.abs(z.b-z.a)))*100)/100);
+ c.fillStyle='#e6efee';c.fillRect(x(ac.j)-(right-l)/45,5,(right-l)/22.5,mid+34);
+ c.textAlign='right';c.fillStyle='#526c76';for(let j=0;j<=4;j++){let v=lo+j*(1-lo)/4;line(c,l,y(v),right,y(v),'#dbe6e7');c.fillText(pct(v,Math.abs(v*100-Math.round(v*100))>.001?1:0),l-5,y(v)+4)}
+ for(let [v,s] of [[-1,'−'],[0,''],[1,'+']]){
+  let yy=mid-v*32;line(c,l,yy,right,yy,v?'#e7eeee':'#96acb1');c.fillText(s+num(Math.abs(v)*dm*100,0),l-5,yy+4)
+ }
+ c.textAlign='center';let last=-60;
+ curve.forEach((v,j)=>{
+  let d=v.b-v.a,bw=Math.max(3,(right-l)/35);
+  c.fillStyle=d>0?inkB:inkA;c.fillRect(x(j)-bw/2,mid,bw,-32*d/dm);
+  if((x(j)-last>=(w<480?32:29)&&right-x(j)>34)||j==21){c.fillStyle='#516975';c.fillText(S[j],x(j),h-21);last=x(j)}
+ });
+ c.fillStyle='#526c76';c.fillText('Число SNP',w/2,h-3);
+ for(let [k,col] of [['a',inkA],['b',inkB]]){
+  if(k=='b')c.setLineDash([6,3]);
+  curve.forEach((z,i)=>{if(i)line(c,x(i-1),y(curve[i-1][k]),x(i),y(z[k]),col,2.4)});
+  c.setLineDash([]);curve.forEach((z,i)=>circle(c,x(i),y(z[k]),i==ac.j?5.4:3,col,'white'))
+ }
+ let near=e=>Math.min(21,Math.max(0,Math.round((e.clientX-$('curv').getBoundingClientRect().left-l)/(right-l)*21)));
+ function curRead(j){let z=curve[j];$('curRead').innerHTML='<b>'+S[j]+' SNP</b>　<span class="green">Inner '+pct(z.a)+'</span>　<span class="orange">Outer '+pct(z.b)+'</span><br>Разница '+pp(z.b-z.a)}
+ $('curv').onpointermove=e=>curRead(near(e));$('curv').onpointerleave=()=>curRead(ac.j);$('curv').onclick=e=>agrSize(near(e));curRead(ac.j);
+ let [g,W,H]=canvas($('scatter')),side=Math.min(W-68,H-55),ox=(W-side)/2+15,oy=(H-side)/2-12;
+ let min=Math.max(0,Math.floor(Math.min(...pairs.flatMap(q=>[q.a,q.b]))*10-1e-8)/10),max=Math.min(1,Math.ceil(Math.max(...pairs.flatMap(q=>[q.a,q.b]))*10+1e-8)/10);
+ if(max-min<.2){max=Math.min(1,max+.1);min=Math.max(0,min-.1)}
+ let sx=v=>ox+side*(v-min)/(max-min),sy=v=>oy+side-side*(v-min)/(max-min);
+ g.fillStyle='#f0f7f5';g.beginPath();g.moveTo(ox,oy);g.lineTo(ox+side,oy);g.lineTo(ox,oy+side);g.fill();
+ for(let j=0;j<=4;j++){
+  let v=min+(max-min)*j/4,x=sx(v),y=sy(v),s=pct(v,Math.abs(v*100-Math.round(v*100))>.001?1:0);
+  line(g,x,oy,x,oy+side,'#d7e4e6');line(g,ox,y,ox+side,y,'#d7e4e6');g.fillStyle='#516975';g.textAlign='right';g.fillText(s,ox-5,y+4);g.textAlign='center';g.fillText(s,x,oy+side+18)
+ }
+ g.fillText('Inner',ox+side/2,oy+side+36);g.save();g.translate(Math.max(8,ox-44),oy+side/2);g.rotate(-Math.PI/2);g.fillText('Outer',0,0);g.restore();
+ g.setLineDash([5,4]);line(g,ox,oy+side,ox+side,oy,'#637980',1.7);g.setLineDash([]);
+ for(let q of pairs)circle(g,sx(q.a),sy(q.b),2.6,'rgba(39,102,133,.34)');
+ circle(g,sx(selp.a),sy(selp.b),6,'#cf5824','white');
+ function pick(e){let rect=$('scatter').getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top,dist=a=>(sx(a.a)-x)**2+(sy(a.b)-y)**2;let z=best(pairs,(a,b)=>dist(a)-dist(b));return dist(z)<180?z:null}
+ function read(z){$('scRead').innerHTML='<b>'+R[z.r]+'</b> · '+M[z.c]+'<br>Inner '+pct(z.a)+' → Outer '+pct(z.b)+' · '+pp(z.b-z.a)}
+ $('scatter').onpointermove=e=>read(pick(e)||selp);$('scatter').onpointerleave=()=>read(selp);$('scatter').onclick=e=>{let z=pick(e);if(z){ac.leader=false;ac.r=z.r;ac.c=z.c;agreement()}};read(selp)
+}
+const treeUI={enabled:true,cut:90};
+const treeColors=['#007765','#5d4fb8','#bb511b','#2270ab','#a13873','#758025','#247c8b','#8047a1'];
+function clusterPanels(){
+ const base=hm.rows.slice(),n=base.length,{len,per,pooled}=hm,sim=ar(n).map(()=>new Float64Array(n)),pairs=[];
+ const slices=base.map(row=>ar(per).map(f=>{
+  const offset=1000*pan.index[((phase?60:0)+(pooled?f:am.f))*122+row.i*2+ld];
+  return pan.ids.subarray(offset,offset+len)
+ }));
+ const seen=new Uint32Array(D.count);
+ for(let i=0;i<n;i++){
+  sim[i][i]=1;
+  let ps=ar(i).map(j=>({i,j,avg:0,total:0,equal:0,low:1,high:0}));
+  for(let f=0;f<per;f++){
+   const stamp=1+per*i+f,A=slices[i][f];
+   for(let k=0;k<len;k++)seen[A[k]]=stamp;
+   for(let j=0;j<i;j++){
+    const B=slices[j][f],p=ps[j];let common=0;
+    for(let k=0;k<len;k++)common+=+(seen[B[k]]===stamp);
+    let s=common/(2*len-common);
+    p.total+=common;p.equal+=+(common===len);p.avg+=s;p.low=Math.min(p.low,s);p.high=Math.max(p.high,s)
+   }
+  }
+  for(let p of ps){p.avg/=per;sim[i][p.j]=sim[p.j][i]=p.avg;pairs.push(p)}
+ }
+ pairs.sort((a,b)=>b.avg-a.avg||b.equal-a.equal||a.i-b.i||a.j-b.j);
+ // Complete linkage. Similarity at a join is the smallest pairwise Jaccard value across its children.
+ let nodes=base.map((r,i)=>({ids:[i],s:1,key:i})),live=nodes.slice(),link=ar(2*n).map(()=>new Float64Array(2*n));
+ for(let i=0;i<n;i++)link[i].set(sim[i]);
+ while(live.length>1){
+  let s=-1,a,b;
+  for(let i=0;i<live.length;i++)for(let j=i+1;j<live.length;j++){
+    const v=link[live[i].key][live[j].key];
+    if(v>s+1e-14){s=v;a=live[i];b=live[j]}
+  }
+  let parent={a,b,s,key:nodes.length,ids:[...a.ids,...b.ids]};
+  nodes.push(parent);
+  live=live.filter(o=>o!==a&&o!==b);
+  for(let v of live)link[parent.key][v.key]=link[v.key][parent.key]=Math.min(link[a.key][v.key],link[b.key][v.key]);
+  live.push(parent)
+ }
+ // Rotate the children without altering the merge heights. Maximize similarity of neighbouring rows.
+ function paths(v){
+  if(!v.a)return [{l:v.key,r:v.key,score:0,order:[v.key]}];
+  let L=paths(v.a),H=paths(v.b),m=new Map();
+  for(let x of L)for(let y of H){
+   const score=x.score+y.score+sim[x.r][y.l],key=x.l*n+y.r,prev=m.get(key);
+   if(!prev||score>prev.score+1e-12)m.set(key,{l:x.l,r:y.r,score,order:x.order.concat(y.order)})
+  }
+  let best=[...m.values()];
+  return best.concat(best.map(x=>({l:x.r,r:x.l,score:x.score,order:x.order.slice().reverse()})))
+ }
+ let root=live[0],order=paths(root).reduce((a,b)=>a.score>=b.score-1e-12?a:b).order;
+ let early=0;for(let i=1;i<n;i++)early+=(n-2*i)*sim[order[i-1]][order[i]];
+ if(early<0)order.reverse();
+ let pos=[];order.forEach((v,i)=>pos[v]=i);
+ for(let o of nodes){
+  o.ids.sort((a,b)=>pos[a]-pos[b]);o.top=pos[o.ids[0]];o.bottom=pos[o.ids.at(-1)];
+  o.mid=o.a?(o.a.mid+o.b.mid)/2:o.top+.5;
+ }
+ hm.tree={base,sim,nodes,root,order,pos,pairs,focus:null};
+ setTreeOrder()
+}
+function setTreeOrder(){
+ let t=hm.tree;
+ hm.rows=treeUI.enabled?t.order.map(i=>t.base[i]):t.base.slice();
+ let groups=[],marks=[];
+ function cut(v){
+  if(!v.a||!treeUI.enabled)return;
+  if(v.s+1e-12>=treeUI.cut/100){
+   let g={members:v.ids,color:treeColors[groups.length%treeColors.length],num:groups.length+1,score:v.s};
+   groups.push(g);for(let id of v.ids)marks[id]=g
+  }else if(v.a.top<v.b.top){cut(v.a);cut(v.b)}else{cut(v.b);cut(v.a)}
+ }
+ cut(t.root);t.groups=groups;t.marks=marks;
+}
+function treeControls(){
+ if(hm.single)return '<div class="treeHint">Строки показаны по порядку разбиений. Для дендрограммы выберите один из режимов сравнения методов.</div>';
+ return '<div class="treebar"><div class="treetools"><label class="treecheck"><input type="checkbox" id="treeCheck" '+(treeUI.enabled?'checked':'')+' onchange="treeSwitch(this.checked)"> Дендрограмма методов</label><label class="threshold" id="threshold">Сходство в группе ≥ <b id="cutVal"></b><input type="range" min="0" max="100" step="1" value="'+treeUI.cut+'" aria-label="Минимальное сходство по Жаккару" id="cut" oninput="treeCut(+this.value)"></label><div class="treetools taright">'+btn('Жаккар и BA','gapFromMap()')+btn('Близкие пары','treePairs()')+btn('Матрица · TSV','treeDownload()')+btn('Карта · PNG','treeImage()')+'</div></div><div class="treeHint" id="treeSummary"></div><div class="treeHint" id="focusRow"></div></div>'
+}
+function treeSummary(){
+ if(!hm.tree)return;
+ const t=hm.tree,p=t.pairs[0],count=t.pairs.filter(v=>v.avg+1e-12>=treeUI.cut/100).length;
+ $('threshold').style.display=treeUI.enabled?'':'none';
+ $('cutVal').textContent=treeUI.cut+'%';
+ $('treeSummary').innerHTML=(treeUI.enabled?'<b>Групп из двух и более методов · '+t.groups.length+'</b>　Пар '+(hm.pooled?'со средним ':'с ')+'J ≥ '+treeUI.cut+'% · '+count+'　':'Исходный порядок методов.　')+'Пар с полным совпадением'+(hm.pooled?' во всех разбиениях':'')+' · '+t.pairs.filter(v=>v.equal===hm.per).length+(p?'　Максимум J · '+jPct(p.avg):'');
+ $('focusRow').innerHTML=t.focus?'<span>Выбраны строки · <b>'+t.focus.ids.map(i=>t.base[i].name).join(' / ')+'</b> · '+t.focus.msg+'</span> '+btn('Снять выделение','markTree(null)'):'';
+}
+function treeSwitch(v){treeUI.enabled=v;hm.tree.focus=null;setTreeOrder();treeSummary();paintAlignment()}
+function treeCut(v){treeUI.cut=v;setTreeOrder();treeSummary();paintAlignment()}
+const jPct=x=>x===1?'100%':x>.99995?'&gt;99,99%':pct(x,2);
+function treeDetails(){
+ if(hm.single)return '';
+ return details('Как читать дендрограмму',note('Чем правее соединяются ветви, тем ближе состав панелей. Индекс Жаккара J равен числу общих SNP, делённому на число разных SNP в объединении. 100% означает одинаковый состав, даже если ранги различаются. Для расчёта берутся все '+fmt(hm.len)+' SNP каждого списка, включая маркеры за пределами видимого окна.')+note((hm.pooled?'Для каждой пары методов J рассчитан отдельно в каждом из '+hm.per+' разбиений и усреднён с одинаковым весом. Минимум и максимум по разбиениям можно посмотреть в списке пар. ':'Сравнение выполнено в одном выбранном разбиении. ')+'Использовано расстояние 1 − J и метод полной связи. Каждая пара внутри цветной группы достигает выбранного порога. Отдельные близкие пары могут оказаться в соседних группах. Совпадающие значения допускают несколько порядков ветвей. Порядок SNP на горизонтальной оси сохранён.'))
+}
+function markTree(ids,msg=''){
+ let t=hm.tree;t.focus=ids?{ids,msg}:null;
+ if($('modal').open)$('modal').close();
+ treeSummary();paintAlignment();hide();
+ if(ids){let wrap=$('heat').parentNode,top=Math.min(...ids.map(i=>treeUI.enabled?t.pos[i]:i));wrap.scrollTop=Math.max(0,top*hm.rh-48);wrap.scrollIntoView({block:'center'})}
+}
+function treePairs(which=null){
+ let {pairs,base}=hm.tree,sub=which==null?pairs:pairs.filter(p=>p.i==which||p.j==which);
+ let body=note((hm.pooled?'Средний индекс Жаккара по '+hm.per+' разбиениям. Диапазон показывает минимум и максимум по разбиениям. ':'Индекс Жаккара для выбранного разбиения. ')+'В каждой панели '+fmt(hm.len)+' SNP. Нажмите на значение J, чтобы выделить обе строки.')+
+ '<label class="treecheck" style="margin:12px 0"><input type="checkbox" id="onlyClose" '+(sub.some(p=>p.avg+1e-12>=treeUI.cut/100)?'checked':'')+' onchange="this.ownerDocument.getElementById(\'treePairsList\').classList.toggle(\'filtered\',this.checked)"> Только J ≥ '+treeUI.cut+'% · '+sub.filter(p=>p.avg+1e-12>=treeUI.cut/100).length+' из '+sub.length+'</label>';
+ let h=['Жаккар','Метод А','Метод Б',hm.pooled?'Общих в среднем':'Общих SNP',...(hm.pooled?['Диапазон J','Полное совпадение']:[])];
+ let data=sub.map(p=>'<tr class="'+(p.avg+1e-12<treeUI.cut/100?'low':'')+'"><td>'+btn(jPct(p.avg),'showTreePair('+p.i+','+p.j+')')+'</td><td>'+base[p.i].name+'</td><td>'+base[p.j].name+'</td><td>'+num(p.total/hm.per,hm.pooled?2:0)+'</td>'+(hm.pooled?'<td>'+jPct(p.low)+' – '+jPct(p.high)+'</td><td>'+p.equal+' / '+hm.per+'</td>':'')+'</tr>').join('');
+ modal(which==null?'Сходство панелей по составу SNP':base[which].name,body+'<div class="sc" id="treePairsList"><table><thead><tr>'+h.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+data+'</tbody></table></div>');
+ $('treePairsList').classList.toggle('filtered',$('onlyClose').checked)
+}
+function showTreePair(i,j){markTree([i,j],'J = '+jPct(hm.tree.sim[i][j]))}
+function treeDownload(){
+ let {order,sim,base}=hm.tree,ids=treeUI.enabled?order:ar(base.length);
+ let s=[['Индекс Жаккара · доля',...ids.map(i=>base[i].name)],...ids.map(i=>[base[i].name,...ids.map(j=>num(sim[i][j],9))])].map(r=>r.join('\t')).join('\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',s],{type:'text/tab-separated-values;charset=utf-8'}));a.download=treeFile('Jaccard')+'.tsv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function treeFile(name){return [name,sp?'beluga':'polar_bear',phase?'outer':'inner',hm.pooled?'all':splitName(am.f),ld?'LD05':'noLD',hm.len].join('_')}
+function drawTree(c,g,tw,rh,h){
+ let t=hm.tree,scale=s=>10+(tw-26)*s;
+ t.scale=scale;
+ c.fillStyle='#f9fbfb';c.fillRect(0,0,tw,h);c.lineWidth=1;
+ let ticks=tw<155?[0,.5,1]:[0,.25,.5,.75,1];
+ g.fillStyle='#42616a';g.textAlign='center';g.font='11px Arial';
+ for(let s of ticks){
+  let x=scale(s);g.fillText(s==0?'0':s==1?'100%':String(s*100),x,20);
+  c.fillStyle='#e2ebec';c.fillRect(x,0,1,h);
+ }
+ g.textAlign='left';g.font='12px Arial';
+ c.strokeStyle='#c98542';c.setLineDash([3,3]);c.beginPath();c.moveTo(scale(treeUI.cut/100),0);c.lineTo(scale(treeUI.cut/100),h);c.stroke();c.setLineDash([]);
+ for(let v of t.nodes){
+  let group=t.marks[v.ids[0]],inside=group&&group===t.marks[v.ids.at(-1)];
+  let x=scale(v.s),y=v.mid*rh;
+  c.lineWidth=inside?2:1.35;c.strokeStyle=inside?group.color:'#637d8a';
+  c.beginPath();
+  if(v.a){
+   c.moveTo(scale(v.a.s),v.a.mid*rh);c.lineTo(x,v.a.mid*rh);c.lineTo(x,v.b.mid*rh);c.lineTo(scale(v.b.s),v.b.mid*rh)
+  }else{c.moveTo(x,y);c.lineTo(tw-2,y)}
+  c.stroke()
+ }
+ for(let v of t.nodes)if(v.a){
+  let g=t.marks[v.ids[0]];c.beginPath();c.arc(scale(v.s),v.mid*rh,rh<14?1.6:2.55,0,2*Math.PI);c.fillStyle=g&&g===t.marks[v.ids.at(-1)]?g.color:'#476879';c.fill()
+ }
+}
+function treeHover(e,x,y,idx,lock){
+ const t=hm.tree,id=t.order[idx],g=t.marks[id],near=t.pairs.find(p=>p.i==id||p.j==id);
+ if(x<hm.tw){
+  let match=null,dist=100;
+  for(let v of t.nodes)if(v.a){
+   let d=(x-t.scale(v.s))**2+(y-hm.rh*v.mid)**2;
+   if(d<dist){dist=d;match=v}
+  }
+  if(match){
+   let msg='Минимум J · '+jPct(match.s);
+   if(lock)return markTree(match.ids,msg);
+   return showTip(e,'<b>'+msg+'</b> · методов '+match.ids.length+'<br>'+match.ids.slice(0,4).map(i=>t.base[i].name).join('<br>')+(match.ids.length>4?'<br>…':'')+'<br>Нажмите, чтобы выделить ветвь')
+  }
+ }
+ if(lock)return treePairs(id);
+ showTip(e,'<b>'+t.base[id].name+'</b>'+(g?'<br>Группа '+g.num+' · минимум J '+jPct(g.score):'')+(near?'<br>Ближайший метод · '+t.base[near.i==id?near.j:near.i].name+'<br>J = '+jPct(near.avg):'')+'<br>Нажмите для сравнения со всеми методами')
+}
+function treeImage(){
+ let el=$('heat'),guide=$('guide'),compact=am.compact,wrap=el.parentNode,top=wrap.scrollTop,left=wrap.scrollLeft;
+ let width=wrap.style.width,original=wrap.style.maxHeight,limit=wrap.style.maxWidth;
+ let out=document.createElement('canvas'),ctx=out.getContext('2d');
+ try{
+  am.compact=false;wrap.style.width=Math.max(1640,am.span*2+650)+'px';wrap.style.maxHeight='none';wrap.style.maxWidth='none';paintAlignment();
+  let d=el.width/el.clientWidth,w=el.clientWidth,h=el.clientHeight;
+  out.width=Math.round((w+48)*d);out.height=Math.round((h+166)*d);ctx.scale(d,d);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,w+48,h+166);ctx.fillStyle='#133d48';ctx.font='bold 23px Arial';
+  ctx.fillText(species[sp]+'  /  '+(phase?'Outer':'Inner')+'  ·  '+(hm.pooled?'Все разбиения':foldName(am.f))+'  ·  '+hm.len+' SNP  ·  '+LD[ld],24,36);
+  ctx.font='16px Arial';ctx.fillText((treeUI.enabled?'Индекс Жаккара · полная связь · порог '+treeUI.cut+'%':'Исходный порядок')+'   /   '+(hm.pooled?'Частота в разбиениях':am.ink?'Наличие SNP':'Ранг SNP')+'   /   Столбцы '+(am.left+1)+'–'+Math.min(am.left+am.span,hm.cols.length)+' из '+fmt(hm.cols.length),24,65);
+  ctx.drawImage(guide,24,84,w,guide.clientHeight);ctx.drawImage(el,24,84+guide.clientHeight,w,h);
+  ctx.font='15px Arial';ctx.fillText('Серый — SNP отсутствует. '+(hm.pooled?'Чем темнее цвет, тем чаще выбран SNP.':am.ink?'Зелёный — SNP присутствует.':'Чем темнее цвет, тем выше ранг SNP.')+(treeUI.enabled?'  Цвет ветвей обозначает группы методов.':''),24,h+146)
+ }finally{
+  am.compact=compact;wrap.style.width=width;wrap.style.maxHeight=original;wrap.style.maxWidth=limit;paintAlignment();wrap.scrollTop=top;wrap.scrollLeft=left
+ }
+ out.toBlob(blob=>{let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=treeFile('SNP')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)})
+}
+const gap={c:7,j:19,cut:90,delta:3,floor:0,zoom:false,selected:-1,first:true}, gapCache=new Map();
+let gd=null;
+function gapRows(){
+ const key=[sp,phase,ld].join('_');
+ if(gapCache.has(key))return gapCache.get(key);
+ const n=phase?20:60, bins=new Uint8Array(1000),pos=new Uint8Array(D.count),hist=new Uint16Array(23);
+ let pairs=[],idx=0;
+ S.forEach((v,j)=>bins.fill(j+1,j?S[j-1]:0,v));
+ for(let a=1;a<61;a++)for(let b=a+1;b<61;b++)pairs.push({a,b,k:idx++,J:new Float64Array(22),overlap:new Uint32Array(22),eq:new Uint8Array(22)});
+ for(let f=0;f<n;f++){
+  const panels=ar(61).map(r=>{let offset=pan.index[((phase?60:0)+f)*122+2*r+ld]*1000;return pan.ids.subarray(offset,offset+1000)});
+  let z=0;
+  for(let a=1;a<60;a++){
+   let x=panels[a];for(let q=0;q<1000;q++)pos[x[q]]=bins[q];
+   for(let b=a+1;b<61;b++){
+    let y=panels[b],p=pairs[z++];hist.fill(0);
+    // Each shared SNP begins contributing at the first size containing both ranks.
+    for(let q=0;q<1000;q++){const t=pos[y[q]];if(t)hist[Math.max(t,bins[q])]++}
+    let m=0;
+    for(let j=0;j<22;j++){m+=hist[j+1];p.overlap[j]+=m;p.eq[j]+=+(m===S[j]);p.J[j]+=m/(2*S[j]-m)}
+   }
+   for(let q=0;q<1000;q++)pos[x[q]]=0
+  }
+ }
+ for(let p of pairs)for(let j of allN)p.J[j]/=n;
+ const ba=allC.map(c=>allN.map(j=>allR.map(r=>cell(r,c,j).mean[0])));
+ let state={pairs,ba,n};gapCache.set(key,state);return state
+}
+function gapRanked(g){
+ const out=[];
+ for(const p of g.pairs)for(const j of allN)if(p.J[j]+1e-12>=gap.cut/100){
+  for(const c of allC){
+   let a=g.ba[c][j][p.a],b=g.ba[c][j][p.b];
+   if(Math.min(a,b)+1e-12<gap.floor/100)continue;
+   out.push({k:p.k,a,b,d:Math.abs(a-b)*100,J:p.J[j],c,j})
+  }
+ }
+ return out.sort((x,y)=>diff(y.d,x.d)||y.J-x.J||x.j-y.j)
+}
+function gapC(i){gap.c=i;gap.selected=-1;gapRefresh()}
+function gapJ(i){gap.j=i;gap.selected=-1;gapRefresh()}
+function gapStart(){
+ hide();hm=null;pan=dataSets[sp];plots=[];
+ let g=gapRows();gd={...g,top:gapRanked(g),pinned:null};
+ if(gap.first){gap.first=false;gapBest(false)}
+ gapRefresh()
+}
+function gapBest(render=true){
+ const p=gd.top[0];
+ if(p){gap.c=p.c;gap.j=p.j;gap.selected=p.k}
+ if(render)gapRefresh()
+}
+function gapFilter(k,v){
+ gap[k]=v;gap.selected=-1;
+ if(k!=='delta')gd.top=gapRanked(gd);
+ gapRefresh()
+}
+function gapPick(k,move=false){
+ let r=gd.shown.find(t=>t.k===k);if(!r)return;
+ gap.selected=k;gd.pinned=r;hide();gapCard();gapDraw();
+ if(move)$('gapGrid').scrollIntoView({block:'center'})
+}
+function gapPreset(i){
+ let p=gd.tops[i];gap.c=p.c;gap.j=p.j;gap.selected=p.k;gapRefresh();$('gapGrid').scrollIntoView({block:'center'})
+}
+function gapToPair(){
+ const p=gd.pinned;if(!p)return;
+ pairMode=1;pa=p.a;pb=p.b;la=lb=ld;ia=ib=gap.c;ps=gap.j;pm=0;pf=0;snpView(1);$('page').scrollIntoView()
+}
+function gapRefresh(){
+ hide();
+ const {j,c,cut,floor,delta,zoom}=gap,g=gd;
+ const ba=g.ba[c][j],nz=delta/100;
+ g.rows=g.pairs.map(p=>{
+  const A=ba[p.a],B=ba[p.b],d=Math.abs(A-B),J=p.J[j],eligible=Math.min(A,B)+1e-12>=floor/100,near=J+1e-12>=cut/100;
+  return {a:p.a,b:p.b,k:p.k,A,B,d:d*100,J,common:p.overlap[j]/g.n,equal:p.eq[j],eligible,near,hit:near&&d+1e-12>=nz&&eligible}
+ });
+ g.valid=g.rows.filter(p=>p.eligible).sort((a,b)=>diff(b.d,a.d)||b.J-a.J);
+ g.close=g.valid.filter(p=>p.near);g.shown=zoom?g.close:g.valid;
+ g.pinned=g.shown.find(p=>p.k===gap.selected)||g.close[0]||g.shown[0]||null;
+ g.tops=g.top.slice(0,20);
+ const numHits=g.close.filter(p=>p.hit).length;
+ $('page').innerHTML=snpSwitch()+'<section class="box gapHead"><div class="band">'+sw(['Inner','Outer'],phase,'mode')+stepSelect('Классификатор',M,c,'gapC','gapC')+stepSelect('Размер панели',S.map(n=>n+' SNP'),j,'gapJ','gapJ')+sel('Фильтр LD',LD.slice(0,2),ld,'ld=+this.value;gap.selected=-1;gapStart()','gapLd')+'</div>'+
+ '<div class="band gapfilters">'+sel('Средний Жаккар ≥',[0,50,60,70,75,80,85,90,95,98,99,100].map(n=>n+'%'),[0,50,60,70,75,80,85,90,95,98,99,100].indexOf(cut),"gapFilter('cut',parseFloat(this.selectedOptions[0].text))",'gapCut')+
+ sel('Разница BA ≥',[0,0.5,1,2,3,4,5,7,10,15].map(n=>num(n,n%1?1:0)+' п. п.'),[0,0.5,1,2,3,4,5,7,10,15].indexOf(delta),"gapFilter('delta',[0,0.5,1,2,3,4,5,7,10,15][this.value])",'gapDelta')+
+ sel('BA обеих панелей ≥',[0,50,60,70,75,80,85,90,95].map(n=>n?n+'%':'Без ограничения'),[0,50,60,70,75,80,85,90,95].indexOf(floor),"gapFilter('floor',[0,50,60,70,75,80,85,90,95][this.value])",'gapFloor')+
+ '<label class="compact"><input type="checkbox" id="gapZoom" '+(zoom?'checked':'')+' onchange="gap.zoom=this.checked;gapRefresh()"> Только похожие пары</label>'+
+ '<div class="push">'+btn('Максимальный разрыв по всей сетке','gapBest()',true)+'</div></div>'+
+ '<small>«Максимальный разрыв» выбирает классификатор и размер с наибольшим разрывом среди 15 моделей и 22 размеров при заданных порогах сходства и качества. Вид, разбиения и LD сохраняются.</small></section>'+
+ '<div class="gapGrid" id="gapGrid"><section class="box"><div class="row"><h2>Разница BA и сходство панелей</h2>'+btn('График · PNG','gapPNG()')+'</div>'+
+ '<div class="key">'+marker('#6994a6','Показано '+fmt(g.shown.length)+' из 1 770')+marker('#038375','Жаккар ≥ '+cut+'% · '+g.close.length)+marker('#d05a24','Также |ΔBA| ≥ '+num(delta,delta%1?1:0)+' п. п. · '+numHits)+'</div>'+
+ '<canvas class="vis" id="gapCanvas" role="img" aria-label="Абсолютная разница средней BA по вертикали и среднее сходство Жаккара по горизонтали"></canvas>'+
+ '<p class="note">Одна точка — пара способов ранжирования. Чем правее и выше точка, тем ближе состав панелей и сильнее различается качество. Нажмите на точку, чтобы увидеть оба метода.</p></section>'+
+ '<section class="box" id="gapCard"></section></div>'+
+ '<section class="box"><div class="row"><h2>Пары для выбранной модели · '+S[j]+' SNP</h2><div class="flex">'+btn('Все пары · TSV','gapTSV()')+'</div></div>'+
+ note('Сначала показаны пары с J ≥ '+cut+'%, затем остальные видимые пары. Внутри группы они отсортированы по убыванию разницы BA. Нажмите на разницу, чтобы выбрать точку.')+'<div id="gapTable"></div></section>'+
+ '<section class="box"><h2>Самые большие различия по всей сетке</h2>'+note('Для '+(phase?'Outer':'Inner')+' при выбранном LD найдено '+fmt(g.top.length)+' сочетаний пары методов, классификатора и размера с J ≥ '+cut+'% и BA обеих панелей ≥ '+floor+'%. Из них разница не меньше '+num(delta,delta%1?1:0)+' п. п. в '+fmt(g.top.filter(x=>x.d+1e-10>=delta).length)+' случаях. Показаны первые '+g.tops.length+' по величине разрыва.')+
+ (g.tops.length?tab(['|ΔBA|, п. п.','J','SNP','Классификатор','Ранжирование А','Ранжирование Б','BA А','BA Б'],g.tops.map((x,i)=>[btn(num(x.d),'gapPreset('+i+')'),jPct(x.J),S[x.j],M[x.c],R[g.pairs[x.k].a],R[g.pairs[x.k].b],pct(x.a),pct(x.b)])):'<div class="meta">Нет сочетаний с такими порогами.</div>')+
+ details('Как рассчитаны показатели',note('Из 60 способов ранжирования составлены 1 770 неупорядоченных пар. Случайный контроль исключён. В каждом из '+g.n+' разбиений для обоих методов взяты первые '+S[j]+' SNP при одном режиме LD. Индекс Жаккара равен размеру пересечения, делённому на размер объединения. По оси X показано его среднее по разбиениям. Порядок SNP на индекс не влияет.')+note('BA — средняя полнота по группам. В каждом из пяти повторов она вычислена по объединённым прогнозам всех его частей. По оси Y показан модуль разности двух средних BA за пять повторов в процентных пунктах. Пороги служат для поиска интересных пар. График не проверяет статистическую значимость, а максимум выбран после перебора сочетаний.'))+'</section>';
+ gapCard();gapDraw();gapTable();
+}
+function gapCard(){
+ let p=gd.pinned,n=gd.n;
+ if(!p){$('gapCard').innerHTML='<h3>Нет видимых пар</h3>'+note('Уменьшите ограничения по BA или Жаккару либо снимите флажок «Только похожие пары».');return}
+ let va=expand(cell(p.a,gap.c,gap.j)).v,vb=expand(cell(p.b,gap.c,gap.j)).v;
+ let dif=va.map((r,i)=>(r[0]-vb[i][0])*100),max=Math.max(.001,...dif.map(Math.abs));
+ let exactOrder=0;
+ for(let f=0;f<n;f++){
+  const offset=r=>pan.index[((phase?60:0)+f)*122+2*r+ld]*1000;
+  let x=offset(p.a),y=offset(p.b),q=0;
+  while(q<S[gap.j]&&pan.ids[x+q]===pan.ids[y+q])q++;
+  exactOrder+=+(q===S[gap.j])
+ }
+ let lead=p.d<1e-10?'Средняя BA совпала':p.A>p.B?'Выше у А':'Выше у Б';
+ $('gapCard').innerHTML='<div class="row"><span class="tag">Выбранная пара</span><b>J '+jPct(p.J)+'</b></div><div class="gapbig">'+num(p.d)+' п. п. <small>'+lead+'</small></div>'+
+ [p.a,p.b].map((r,i)=>'<div class="gapmethod"><b>'+(i?'Б':'А')+'</b><span>'+R[r]+'</span><strong>'+pct(i?p.B:p.A)+'</strong></div>').join('')+
+ '<div class="gapstat">В среднем общих SNP <b>'+num(p.common,1)+' из '+S[gap.j]+'</b><br>Совпал состав · <b>'+p.equal+' из '+n+'</b> разбиений<br>Совпали состав и порядок · <b>'+exactOrder+' из '+n+'</b></div>'+
+ '<h3>BA по повторам · А − Б</h3>'+dif.map((v,i)=>'<div class="gaprep"><span>'+(i+1)+'</span><div><i style="left:'+(50+Math.min(v,0)*49/max)+'%;width:'+Math.abs(v)*49/max+'%;background:'+(v>0?'#00796b':'#6356ad')+'"></i></div><b>'+pp(v/100)+'</b></div>').join('')+
+ '<div class="gapfoot">'+btn('Сравнить состав и ранги →','gapToPair()')+'</div>'+
+ (p.equal==n&&p.d>1e-10?note('Состав совпал во всех разбиениях. Разницу BA по этому графику нельзя объяснить заменой SNP.'):!gd.close.length?note('При выбранных настройках нет пар выше порога сходства. Выбрана пара с максимальным разрывом среди видимых точек.'):!p.hit?note('У этой пары сходство или разница BA ниже выбранного порога.'):'')
+}
+function gapTable(){
+ let rows=gap.zoom?gd.close:[...gd.close,...gd.valid.filter(p=>!p.near)];
+ $('gapTable').innerHTML=rows.length?tab(['|ΔBA|, п. п.','Жаккар','Ранжирование А','BA А','Ранжирование Б','BA Б','Общих SNP','Полных совпадений'],rows.map(p=>[btn(num(p.d),'gapPick('+p.k+',true)',p.hit),jPct(p.J),R[p.a],pct(p.A),R[p.b],pct(p.B),num(p.common,1),p.equal+' / '+gd.n])):note('При текущих ограничениях нет пар.')
+}
+function gapDraw(){
+ const el=$('gapCanvas');if(!el)return;
+ const [c,w,h]=canvas(el),l=47,r=w-18,t=31,b=h-49,rows=gd.shown,selected=gd.pinned;
+ const low=gap.zoom?Math.min(gap.cut/100,.99):0,high=Math.max(1,...rows.map(p=>p.d));
+ let step=[.25,.5,1,2,3,4,5,10,15,20,25].find(z=>high<=z*5)||25,cap=step*Math.ceil(high*1.04/step);
+ const X=v=>l+(r-l)*(v-low)/(1-low),Y=v=>b-(b-t)*v/cap;
+ const line=(u,v,x,y,col)=>{c.strokeStyle=col;c.beginPath();c.moveTo(u,v);c.lineTo(x,y);c.stroke()};
+ c.fillStyle='#fff';c.fillRect(0,0,w,h);
+ c.fillStyle='#edf8f5';c.fillRect(X(gap.cut/100),t,r-X(gap.cut/100),b-t);
+ if(gap.delta<=cap){c.fillStyle='#fff1e5';c.fillRect(X(gap.cut/100),t,r-X(gap.cut/100),Y(gap.delta)-t)}
+ c.fillStyle='#355761';c.textAlign='left';c.fillText('|ΔBA|, п. п.',l,14);c.textAlign='right';
+ for(let v=0;v<=cap+1e-9;v+=step){line(l,Y(v),r,Y(v),'#dbe6e7');c.fillText(num(v,Number.isInteger(v)?0:step<.5?2:1),l-8,Y(v)+4)}
+ c.textAlign='center';let n=w<480?4:5;
+ for(let j=0;j<=n;j++){let v=low+(1-low)*j/n;line(X(v),t,X(v),b,'#e1ebeb');let label=(+(100*v).toFixed(2)).toString().replace('.',',')+'%';c.fillText(label,X(v)-(j==n&&label.length>4?5:0),b+18)}
+ c.fillText('Средний индекс Жаккара',l+(r-l)/2,h-5);
+ c.setLineDash([5,4]);line(X(gap.cut/100),t,X(gap.cut/100),b,'#258577');
+ if(gap.delta<=cap)line(l,Y(gap.delta),r,Y(gap.delta),'#c37240');
+ c.setLineDash([]);
+ const dot=(p,r,col)=>{c.beginPath();c.arc(X(p.J),Y(p.d),r,0,Math.PI*2);c.fillStyle=col;c.fill()};
+ for(let level=0;level<3;level++)for(let p of rows){
+  if((p.hit?2:p.near?1:0)!==level)continue;
+  p.x=X(p.J);p.y=Y(p.d);dot(p,[2.8,3.8,4.5][level],['rgba(52,106,138,.34)','#038375','#d05a24'][level])
+ }
+ if(selected){
+  dot(selected,8,'#103743');dot(selected,6.2,'white');dot(selected,4.3,selected.hit?'#d05a24':selected.near?'#038375':'#5488a5')
+ }else{c.fillStyle='#556f79';c.fillText('Нет пар при этих условиях',(r+l)/2,h/2)}
+ function nearest(e){
+  let rect=el.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top,dist=100,point=null;
+  for(let p of rows){let d=(p.x-x)**2+(p.y-y)**2;if(d<dist){dist=d;point=p}}
+  return point
+ }
+ el.onpointermove=e=>{let p=nearest(e);if(!p)return hide();showTip(e,'<b>J '+jPct(p.J)+' · |ΔBA| '+num(p.d)+' п. п.</b><br>А · '+R[p.a]+' · '+pct(p.A)+'<br>Б · '+R[p.b]+' · '+pct(p.B)+'<br>Общих SNP в среднем '+num(p.common,1))};
+ el.onclick=e=>{let p=nearest(e);if(p)gapPick(p.k)};el.onpointerleave=hide
+}
+function gapFile(ext){return ['BA_Jaccard',sp?'beluga':'polar_bear',phase?'outer':'inner',D.C[gap.c],S[gap.j],ld?'LD05':'noLD'].join('_')+'.'+ext}
+function gapSave(blob,ext){let t=document.createElement('a');t.href=URL.createObjectURL(blob);t.download=gapFile(ext);t.click();setTimeout(()=>URL.revokeObjectURL(t.href),2500)}
+function gapTSV(){
+ let a=[['Вид','Разбиения','LD','Модель','SNP','Ранжирование А','Ранжирование Б','Жаккар','BA А','BA Б','Модуль разницы BA, п. п.','Общих SNP в среднем','Совпадений','Разбиений','Прошла фильтры']];
+ for(let p of gd.rows)a.push([species[sp],phase?'Outer':'Inner',LD[ld],M[gap.c],S[gap.j],R[p.a],R[p.b],num(p.J,9),num(p.A,9),num(p.B,9),num(p.d,9),num(p.common,6),p.equal,gd.n,p.hit?'Да':'Нет']);
+ gapSave(new Blob(['\ufeff',a.map(r=>r.join('\t')).join('\n')],{type:'text/tab-separated-values;charset=utf-8'}),'tsv')
+}
+function gapPNG(){
+ let canvasEl=$('gapCanvas'),orig=canvasEl.style.cssText,output=document.createElement('canvas'),ctx=output.getContext('2d');
+ try{
+  canvasEl.style.cssText='width:1150px;height:560px;max-width:none;position:absolute;left:-5000px';gapDraw();
+  output.width=1230;output.height=770;ctx.fillStyle='white';ctx.fillRect(0,0,1230,770);ctx.fillStyle='#133d48';ctx.font='bold 22px Arial';ctx.fillText(species[sp]+' · '+(phase?'Outer':'Inner')+' · '+S[gap.j]+' SNP · '+M[gap.c]+' · '+LD[ld],40,40);
+  ctx.font='16px Arial';ctx.fillText('BA обеих панелей ≥ '+gap.floor+'% · '+(gap.zoom?'Только близкие пары':'Все уровни сходства')+' · Показано '+gd.shown.length+' из 1 770',40,70);ctx.drawImage(canvasEl,40,90,1150,560);
+  ctx.fillStyle='#00796b';ctx.fillText('Зелёный · J ≥ '+gap.cut+'%',40,681);ctx.fillStyle='#be501a';ctx.fillText('Оранжевый · также |ΔBA| ≥ '+num(gap.delta,1)+' п. п.',285,681);
+  if(gd.pinned){let p=gd.pinned;ctx.fillStyle='#133d48';ctx.fillText('В кружке · '+R[p.a]+' ('+pct(p.A)+') и '+R[p.b]+' ('+pct(p.B)+')',40,718,1140);ctx.fillText('Средний J '+pct(p.J,3)+' · |ΔBA| '+num(p.d)+' п. п.',40,746)}
+ }finally{canvasEl.style.cssText=orig;gapDraw()}
+ output.toBlob(b=>gapSave(b,'png'))
+}
+
+function gapFromMap(){gap.first=false;gap.j=am.j;gap.cut=[0,50,60,70,75,80,85,90,95,98,99,100].includes(treeUI.cut)?treeUI.cut:90;gap.selected=-1;gap.zoom=false;snpView(2);$('page').scrollIntoView()}
+</script>

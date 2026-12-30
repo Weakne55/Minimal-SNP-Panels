@@ -1,0 +1,10 @@
+sample_id	truth	prediction
+toy_09	A	C
+toy_10	A	C
+toy_11	A	C
+toy_21	B	A
+toy_22	B	A
+toy_23	B	C
+toy_33	C	B
+toy_34	C	A
+toy_35	C	C

@@ -1,0 +1,2 @@
+ranking	ld	classifier	panel_size	species	split	origin	source_status	status	available_snps	recall_CS	recall_EHA	recall_HB_NVK	recall_SLE	balanced_accuracy	min_recall	accuracy	macro_f1	n_unassigned
+js_hwe	global05	hwe_shrink	40	beluga	r01_o01_i00	new	not_evaluated	ok	1000	0.3333333333333333	1.0	1.0	1.0	0.8333333333333333	0.3333333333333333	0.9230769230769232	0.825	0
